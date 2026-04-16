@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>MamangRaja Barber</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0d0d10;--bg2:#141418;--bg3:#1c1c22;--bg4:#24242c;--bg5:#2c2c36;
+  --br:#2e2e3a;--br2:#3a3a48;
+  --gold:#d4a843;--gold2:#f0c96a;--gold3:#a8832a;
+  --gdim:rgba(212,168,67,.13);--gdimx:rgba(212,168,67,.06);
+  --red:#e05b5b;--rdim:rgba(224,91,91,.13);
+  --green:#4cba7d;--grdim:rgba(76,186,125,.13);
+  --blue:#5b9cf6;--bldim:rgba(91,156,246,.13);
+  --amber:#f59e0b;--amdim:rgba(245,158,11,.13);
+  --txt:#f0f0f8;--txt2:#9090aa;--txt3:#505060;
+  --syne:'Syne',sans-serif;--jak:'Plus Jakarta Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r6:6px;--r8:8px;--r12:12px;--r16:16px;
+  --navh:54px;--bnavh:62px;
+}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--jak);overflow:hidden;}
+input,select,button,textarea{font-family:var(--jak);}
+button{cursor:pointer;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px;}
+
+/* ── LOGIN ── */
+#login-screen{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);padding:20px;
+  background-image:radial-gradient(ellipse 100% 50% at 50% 0%,rgba(212,168,67,.14) 0%,transparent 60%);
+}
+.login-wrap{width:100%;max-width:380px;}
+.login-brand{text-align:center;margin-bottom:32px;}
+.login-logo{width:72px;height:72px;background:linear-gradient(135deg,var(--gold3),var(--gold2));
+  border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  font-size:36px;box-shadow:0 0 50px rgba(212,168,67,.3);}
+.login-brand h1{font-family:var(--syne);font-size:26px;font-weight:800;letter-spacing:-.5px;}
+.login-brand h1 em{color:var(--gold);font-style:normal;}
+.login-brand p{color:var(--txt3);font-size:13px;margin-top:4px;}
+.login-card{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r16);overflow:hidden;}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;}
+.role-tab{padding:13px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;border-bottom:2px solid transparent;color:var(--txt3);}
+.role-tab.on{color:var(--gold);border-bottom-color:var(--gold);background:var(--gdim);}
+.login-form{padding:22px;}
+.lbl{display:block;font-size:11px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:6px;}
+.linput{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:13px 15px;border-radius:var(--r8);font-size:15px;outline:none;transition:border-color .2s;margin-bottom:12px;}
+.linput:focus{border-color:var(--gold);}
+.linput::placeholder{color:var(--txt3);}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--gold3),var(--gold2));
+  color:#0d0d10;border:none;padding:14px;border-radius:var(--r8);
+  font-family:var(--syne);font-size:17px;font-weight:800;letter-spacing:.3px;margin-top:4px;}
+.btn-login:active{transform:scale(.98);}
+.login-hint{background:var(--gdimx);border:1px solid rgba(212,168,67,.15);border-radius:var(--r8);
+  padding:11px 13px;margin-top:12px;font-size:12px;color:var(--txt3);line-height:1.9;}
+.login-hint strong{color:var(--txt2);}
+.login-hint code{background:var(--bg);color:var(--gold2);padding:1px 6px;border-radius:3px;font-family:var(--mono);font-size:11px;}
+.login-err{background:var(--rdim);border:1px solid rgba(224,91,91,.3);border-radius:var(--r6);
+  padding:10px 13px;font-size:13px;color:var(--red);margin-bottom:10px;display:none;}
+
+/* ── SETUP ── */
+#setup-screen{position:fixed;inset:0;z-index:9998;background:var(--bg);
+  display:none;overflow-y:auto;
+  background-image:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(212,168,67,.1) 0%,transparent 60%);}
+#setup-screen.show{display:block;}
+.setup-wrap{max-width:500px;margin:0 auto;padding:28px 18px 80px;}
+.setup-top{text-align:center;margin-bottom:28px;}
+.setup-logo{width:56px;height:56px;background:linear-gradient(135deg,var(--gold3),var(--gold2));
+  border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.setup-top h1{font-family:var(--syne);font-size:24px;font-weight:800;}
+.setup-top h1 em{color:var(--gold);font-style:normal;}
+.setup-top p{color:var(--txt3);font-size:13px;margin-top:3px;}
+.step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:24px;}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--br);transition:all .3s;}
+.sdot.on{background:var(--gold);width:22px;border-radius:4px;}
+.sdot.done{background:var(--gold3);}
+.scard{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r12);overflow:hidden;margin-bottom:12px;}
+.scard-hd{padding:14px 18px;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:10px;}
+.scard-num{width:26px;height:26px;border-radius:50%;background:var(--gdim);border:1.5px solid var(--gold3);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700;flex-shrink:0;}
+.scard-title{font-family:var(--syne);font-size:15px;font-weight:700;}
+.scard-bd{padding:18px;}
+.fi{margin-bottom:13px;}
+.fi label{display:block;font-size:11px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:5px;}
+.fi input,.fi select{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:11px 13px;border-radius:var(--r8);font-size:14px;outline:none;transition:border-color .2s;}
+.fi input:focus,.fi select:focus{border-color:var(--gold);}
+.fi input::placeholder{color:var(--txt3);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ibox{background:var(--gdimx);border:1px solid rgba(212,168,67,.18);border-radius:var(--r8);
+  padding:13px;font-size:12px;color:var(--txt2);line-height:2;margin-bottom:12px;}
+.ibox strong{color:var(--gold);}
+.ibox a{color:var(--blue);}
+.ibox code{background:var(--bg);color:var(--gold2);padding:1px 6px;border-radius:3px;font-family:var(--mono);font-size:11px;}
+.test-result{padding:10px 13px;border-radius:var(--r6);font-size:13px;display:none;margin-top:8px;}
+.tr-ok{background:var(--grdim);border:1px solid rgba(76,186,125,.3);color:var(--green);}
+.tr-err{background:var(--rdim);border:1px solid rgba(224,91,91,.3);color:var(--red);}
+.setup-nav{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--br);}
+.btn-sback{flex:0;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt2);
+  padding:12px 18px;border-radius:var(--r8);font-size:14px;font-weight:600;}
+.btn-snext{flex:1;background:linear-gradient(135deg,var(--gold3),var(--gold2));color:#0d0d10;
+  border:none;padding:13px;border-radius:var(--r8);font-family:var(--syne);font-size:16px;font-weight:800;}
+.btn-snext:active{transform:scale(.98);}
+.checklist{display:flex;flex-direction:column;gap:10px;}
+.citem{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt2);}
+.ccheck{width:22px;height:22px;border-radius:50%;background:var(--grdim);border:1.5px solid rgba(76,186,125,.4);
+  color:var(--green);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+
+/* ── APP ── */
+#app{position:fixed;inset:0;display:none;flex-direction:column;}
+#app.show{display:flex;}
+
+/* TOPBAR */
+.topbar{height:var(--navh);background:var(--bg2);border-bottom:1px solid var(--br);
+  display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;z-index:100;position:relative;}
+.tb-logo{width:32px;height:32px;background:linear-gradient(135deg,var(--gold3),var(--gold2));
+  border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.tb-info{flex:1;min-width:0;}
+.tb-name{font-family:var(--syne);font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-role{font-size:10px;color:var(--txt3);font-family:var(--mono);}
+.tb-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.tb-time{font-family:var(--mono);font-size:11px;color:var(--txt3);}
+.tb-sync{width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--br);
+  display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;}
+.tb-sync.spin{animation:spin .8s linear infinite;}
+.tb-user{width:30px;height:30px;border-radius:50%;background:var(--gdim);border:1.5px solid var(--gold3);
+  display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;font-weight:700;font-family:var(--syne);}
+.umenu{position:absolute;top:calc(var(--navh) + 6px);right:10px;
+  background:var(--bg2);border:1px solid var(--br);border-radius:var(--r12);
+  padding:6px;min-width:170px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;display:none;}
+.umenu.show{display:block;}
+.umenu-info{padding:10px 12px;border-bottom:1px solid var(--br);margin-bottom:4px;}
+.umenu-name{font-size:14px;font-weight:700;}
+.umenu-role{font-size:11px;color:var(--txt3);font-family:var(--mono);}
+.umenu-item{padding:10px 12px;border-radius:var(--r8);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:background .15s;}
+.umenu-item:hover{background:var(--bg3);}
+.umenu-item.danger{color:var(--red);}
+
+/* BODY + SIDEBAR */
+.app-body{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:var(--bnavh);}
+@media(min-width:768px){
+  .app-body{padding-bottom:0;padding-left:210px;}
+  #sidebar{display:flex!important;}
+  .bottom-nav{display:none!important;}
+  .topbar{padding:0 18px;}
+}
+#sidebar{
+  position:fixed;left:0;top:var(--navh);bottom:0;width:210px;
+  background:var(--bg2);border-right:1px solid var(--br);
+  flex-direction:column;overflow-y:auto;z-index:50;
+  padding:10px 8px;display:none;
+}
+.sn-lbl{font-size:9px;color:var(--txt3);letter-spacing:2.5px;text-transform:uppercase;font-family:var(--mono);padding:8px 8px 4px;}
+.sn-item{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:var(--r8);
+  cursor:pointer;font-size:13px;color:var(--txt2);transition:all .15s;margin-bottom:2px;border:1px solid transparent;}
+.sn-item:hover{background:var(--bg3);color:var(--txt);}
+.sn-item.on{background:var(--gdim);color:var(--gold);border-color:rgba(212,168,67,.2);}
+.sn-icon{width:18px;text-align:center;font-size:15px;flex-shrink:0;}
+.sn-bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;font-family:var(--mono);}
+.sn-bottom{margin-top:auto;padding:10px 8px;border-top:1px solid var(--br);}
+.sync-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt3);font-family:var(--mono);}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.sync-dot.err{background:var(--red);}
+.sync-dot.sync{background:var(--gold);animation:pulse 1s infinite;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--bnavh);
+  background:var(--bg2);border-top:1px solid var(--br);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:4px 0;z-index:100;padding-bottom:env(safe-area-inset-bottom);}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 2px;cursor:pointer;border-radius:var(--r8);transition:all .2s;position:relative;}
+.bn-ico{font-size:19px;line-height:1;}
+.bn-lbl{font-size:10px;color:var(--txt3);font-weight:600;}
+.bn.on .bn-lbl{color:var(--gold);}
+.bn-bdg{position:absolute;top:4px;right:calc(50% - 14px);background:var(--red);color:#fff;
+  font-size:9px;font-family:var(--mono);padding:1px 4px;border-radius:8px;min-width:14px;text-align:center;}
+
+/* ── PAGES ── */
+.page{display:none;padding:14px;}
+.page.show{display:block;}
+@media(min-width:768px){.page{padding:20px 22px;}}
+.pg-hdrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.pg-title{font-family:var(--syne);font-size:18px;font-weight:800;}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r12);overflow:hidden;margin-bottom:12px;}
+.card-hd{padding:12px 15px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-family:var(--syne);font-size:13px;font-weight:700;}
+.card-bd{padding:13px 15px;}
+.card-bd.p0{padding:0;}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+@media(min-width:640px){.kpi-row{grid-template-columns:repeat(4,1fr);}}
+.kpi{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r12);padding:15px;}
+.kpi-icon{font-size:20px;margin-bottom:8px;}
+.kpi-val{font-family:var(--syne);font-size:22px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.5px;}
+.kpi-lbl{font-size:10px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-top:6px;}
+.kpi-sub{font-size:11px;color:var(--txt2);margin-top:3px;}
+
+/* DASH */
+.dash-2col{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:768px){.dash-2col{grid-template-columns:1.3fr 1fr;}}
+.b-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--br);}
+.b-row:last-child{border:none;}
+.b-av{width:32px;height:32px;border-radius:50%;background:var(--gdim);border:1.5px solid var(--gold3);
+  display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-size:14px;font-weight:800;color:var(--gold);flex-shrink:0;}
+.b-av.busy{background:var(--rdim);border-color:var(--red);color:var(--red);}
+.b-info{flex:1;min-width:0;}
+.b-name{font-size:13px;font-weight:600;}
+.b-sub{font-size:11px;color:var(--txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.b-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.b-dot.on{background:var(--green);}
+.b-dot.off{background:var(--red);}
+.svc-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--br);}
+.svc-row:last-child{border:none;}
+.svc-track{flex:2;height:3px;background:var(--br);border-radius:2px;overflow:hidden;}
+.svc-fill{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));border-radius:2px;}
+.hbars{display:flex;align-items:flex-end;gap:2px;height:60px;}
+.hbar{flex:1;background:var(--gdimx);border-radius:2px 2px 0 0;min-height:2px;transition:height .5s;}
+.hbar.now{background:var(--gold);}
+.hlbls{display:flex;gap:2px;padding-top:4px;}
+.hlbl{flex:1;text-align:center;font-size:8px;color:var(--txt3);font-family:var(--mono);}
+
+/* POS */
+.pos-wrap{display:flex;flex-direction:column;gap:12px;}
+@media(min-width:860px){.pos-wrap{flex-direction:row;align-items:start;}}
+.pos-left{flex:1;}
+.pos-right{width:100%;}
+@media(min-width:860px){.pos-right{width:330px;position:sticky;top:16px;}}
+.tab-pills{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.tpill{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  border:1.5px solid var(--br);color:var(--txt3);white-space:nowrap;transition:all .2s;background:transparent;}
+.tpill.on{background:var(--gdim);border-color:rgba(212,168,67,.3);color:var(--gold);}
+.slbl{font-size:10px;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:9px;}
+.items-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+@media(min-width:480px){.items-grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:860px){.items-grid{grid-template-columns:repeat(3,1fr);}}
+.ibtn{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r8);
+  padding:12px 8px;cursor:pointer;transition:all .2s;text-align:center;position:relative;user-select:none;}
+.ibtn:active{transform:scale(.95);}
+.ibtn.sel{border-color:var(--gold);background:var(--gdim);}
+.ib-ico{font-size:22px;margin-bottom:5px;}
+.ib-name{font-size:11px;font-weight:600;margin-bottom:2px;line-height:1.3;}
+.ib-price{font-family:var(--mono);font-size:10px;color:var(--gold);}
+.ib-qty{position:absolute;top:4px;right:4px;background:var(--gold);color:#0d0d10;
+  width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);}
+
+/* CART */
+.cart{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);overflow:hidden;}
+.cart-hd{background:linear-gradient(135deg,var(--gold3),var(--gold));padding:13px 15px;}
+.cart-hd h3{font-family:var(--syne);font-size:16px;font-weight:800;color:#0d0d10;}
+.cart-items{padding:9px 11px;max-height:200px;overflow-y:auto;}
+@media(min-width:860px){.cart-items{max-height:240px;}}
+.cart-empty{text-align:center;padding:22px;color:var(--txt3);font-size:13px;}
+.ci{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--br);}
+.ci:last-child{border:none;}
+.ci-name{flex:1;font-size:12px;font-weight:600;line-height:1.3;}
+.ci-ctrl{display:flex;align-items:center;gap:4px;}
+.qbtn{width:22px;height:22px;background:var(--bg3);border:1px solid var(--br);color:var(--txt);
+  border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.qbtn:active{background:var(--gold);color:#0d0d10;border-color:var(--gold);}
+.qnum{font-family:var(--mono);font-size:12px;width:18px;text-align:center;}
+.ci-price{font-family:var(--mono);font-size:12px;color:var(--gold);width:66px;text-align:right;flex-shrink:0;}
+.cart-foot{padding:12px 13px;}
+.cf-in{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:10px 12px;border-radius:var(--r8);font-size:14px;outline:none;margin-bottom:7px;}
+.cf-in:focus{border-color:var(--gold);}
+.cf-in::placeholder{color:var(--txt3);}
+.cf-sel{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:10px 12px;border-radius:var(--r8);font-size:14px;margin-bottom:7px;}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;}
+.popt{background:var(--bg3);border:1.5px solid var(--br);color:var(--txt2);
+  padding:8px 5px;border-radius:var(--r8);font-size:12px;font-weight:600;text-align:center;transition:all .2s;}
+.popt.on{background:var(--gdim);border-color:rgba(212,168,67,.4);color:var(--gold);}
+.popt:active{transform:scale(.97);}
+.div-line{height:1px;background:var(--br);margin:9px 0;}
+.cf-row{display:flex;justify-content:space-between;font-size:12px;color:var(--txt2);margin-bottom:4px;}
+.cf-total-row{display:flex;justify-content:space-between;align-items:center;margin:9px 0 11px;}
+.cf-total-lbl{font-family:var(--syne);font-size:15px;font-weight:800;}
+.cf-total-val{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--gold);}
+.btn-bayar{width:100%;background:linear-gradient(135deg,var(--gold3),var(--gold));color:#0d0d10;
+  border:none;padding:14px;border-radius:var(--r8);font-family:var(--syne);font-size:17px;font-weight:800;}
+.btn-bayar:active{transform:scale(.98);}
+.btn-bayar:disabled{background:var(--bg4);color:var(--txt3);}
+.voucher-wrap{display:flex;gap:6px;margin-bottom:9px;}
+.voucher-wrap input{flex:1;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:9px 11px;border-radius:var(--r8);font-size:12px;font-family:var(--mono);outline:none;}
+.voucher-wrap input:focus{border-color:var(--gold);}
+.voucher-wrap button{background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt2);
+  padding:9px 13px;border-radius:var(--r8);font-size:12px;font-weight:600;}
+
+/* QUEUE */
+.qb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px;}
+@media(min-width:500px){.qb-grid{grid-template-columns:repeat(4,1fr);}}
+.qb-card{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);padding:13px;text-align:center;}
+.qb-card.avail{border-color:rgba(76,186,125,.35);}
+.qb-card.busy{border-color:rgba(224,91,91,.35);}
+.qb-av{width:40px;height:40px;border-radius:50%;margin:0 auto 7px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-size:16px;font-weight:800;}
+.qb-av.avail{background:var(--grdim);border:2px solid rgba(76,186,125,.4);color:var(--green);}
+.qb-av.busy{background:var(--rdim);border:2px solid rgba(224,91,91,.4);color:var(--red);}
+.qb-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.qb-sts{font-size:10px;font-weight:600;}
+.qb-sts.avail{color:var(--green);}
+.qb-sts.busy{color:var(--red);}
+.qb-cust{font-size:10px;color:var(--txt3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.queue-form{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);
+  padding:14px;margin-bottom:13px;display:flex;flex-direction:column;gap:9px;}
+@media(min-width:560px){.queue-form{flex-direction:row;align-items:flex-end;flex-wrap:wrap;}}
+.qf-f{flex:1;min-width:130px;}
+.qf-f label{display:block;font-size:10px;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px;}
+.qf-f input,.qf-f select{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:10px 11px;border-radius:var(--r8);font-size:13px;outline:none;}
+.qf-f input:focus,.qf-f select:focus{border-color:var(--gold);}
+.btn-addq{background:var(--gold);color:#0d0d10;border:none;padding:11px 18px;border-radius:var(--r8);
+  font-family:var(--syne);font-size:13px;font-weight:800;white-space:nowrap;}
+.btn-addq:active{transform:scale(.97);}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r12);overflow:hidden;}
+.tbl-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--bg3);padding:9px 11px;text-align:left;font-size:10px;color:var(--txt3);
+  letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);border-bottom:1px solid var(--br);white-space:nowrap;}
+td{padding:10px 11px;border-bottom:1px solid var(--br);font-size:13px;}
+tr:last-child td{border:none;}
+tr:hover td{background:rgba(255,255,255,.01);}
+.qnum{font-family:var(--syne);font-size:18px;font-weight:800;color:var(--gold);}
+.sp{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;}
+.sp-wait{background:var(--bldim);color:var(--blue);}
+.sp-serve{background:var(--grdim);color:var(--green);}
+.sp-done{background:var(--bg3);color:var(--txt3);}
+.act-wrap{display:flex;gap:4px;white-space:nowrap;}
+.abt{padding:5px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all .2s;}
+.abt-g{background:var(--grdim);color:var(--green);border-color:rgba(76,186,125,.3);}
+.abt-g:active{background:var(--green);color:#fff;}
+.abt-gray{background:var(--bg3);color:var(--txt3);border-color:var(--br);}
+
+/* CUSTOMERS */
+.search-bar{display:flex;gap:8px;margin-bottom:13px;}
+.search-bar input{flex:1;background:var(--bg2);border:1.5px solid var(--br2);color:var(--txt);
+  padding:11px 14px;border-radius:var(--r12);font-size:14px;outline:none;}
+.search-bar input:focus{border-color:var(--gold);}
+.search-bar input::placeholder{color:var(--txt3);}
+.cust-grid{display:grid;grid-template-columns:1fr;gap:9px;}
+@media(min-width:560px){.cust-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:860px){.cust-grid{grid-template-columns:repeat(3,1fr);}}
+.cust-card{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);padding:14px;cursor:pointer;transition:all .2s;}
+.cust-card:active{border-color:var(--gold);}
+.cc-head{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+.cc-av{width:38px;height:38px;border-radius:50%;background:var(--gdim);border:1.5px solid var(--gold3);
+  display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-size:16px;font-weight:800;color:var(--gold);flex-shrink:0;}
+.cc-name{font-size:13px;font-weight:700;}
+.cc-phone{font-size:11px;color:var(--txt3);font-family:var(--mono);}
+.cc-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px;}
+.cc-stat{background:var(--bg3);border-radius:5px;padding:7px 9px;}
+.cc-stat .v{font-family:var(--mono);font-size:13px;color:var(--gold);}
+.cc-stat .l{font-size:10px;color:var(--txt3);}
+.cc-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.cc-tag{font-size:10px;background:var(--gdimx);color:var(--gold3);padding:2px 8px;border-radius:20px;border:1px solid rgba(212,168,67,.15);}
+
+/* BARBER PAGE */
+.barber-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:560px){.barber-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:860px){.barber-grid{grid-template-columns:repeat(3,1fr);}}
+.bc{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);overflow:hidden;}
+.bc-top{padding:18px;text-align:center;border-bottom:1px solid var(--br);background:var(--gdimx);}
+.bc-av{width:52px;height:52px;border-radius:50%;background:var(--bg3);border:2px solid var(--gold3);
+  margin:0 auto 9px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--syne);font-size:22px;font-weight:800;color:var(--gold);}
+.bc-name{font-family:var(--syne);font-size:15px;font-weight:800;}
+.bc-spec{font-size:11px;color:var(--txt3);margin-top:2px;}
+.bc-stats{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--br);}
+.bc-stat{padding:12px;text-align:center;border-right:1px solid var(--br);}
+.bc-stat:last-child{border:none;}
+.bc-stat .v{font-family:var(--mono);font-size:15px;color:var(--gold);font-weight:700;}
+.bc-stat .l{font-size:10px;color:var(--txt3);margin-top:2px;}
+.bc-comm{padding:13px 14px;}
+.bc-comm-box{background:var(--bg);border:1.5px solid rgba(212,168,67,.22);border-radius:var(--r8);
+  padding:11px 13px;display:flex;align-items:center;justify-content:space-between;}
+.bc-comm-lbl{font-size:11px;color:var(--txt3);}
+.bc-comm-val{font-family:var(--mono);font-size:17px;color:var(--gold);font-weight:700;}
+
+/* LAPORAN KEUANGAN */
+.rep-filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.rep-filters select,.rep-filters input[type=date]{
+  background:var(--bg2);border:1.5px solid var(--br);color:var(--txt);
+  padding:9px 13px;border-radius:var(--r8);font-size:13px;flex:1;min-width:110px;}
+.fin-card{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);overflow:hidden;margin-bottom:12px;}
+.fin-top{background:linear-gradient(135deg,var(--gold3),var(--gold));padding:18px;}
+.fin-top-lbl{font-size:10px;color:rgba(0,0,0,.5);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px;}
+.fin-top-val{font-family:var(--syne);font-size:28px;font-weight:800;color:#0d0d10;line-height:1;}
+.fin-top-sub{font-size:12px;color:rgba(0,0,0,.45);margin-top:3px;}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--br);}
+@media(min-width:560px){.fin-grid{grid-template-columns:repeat(4,1fr);}}
+.fin-item{padding:13px;border-right:1px solid var(--br);}
+.fin-item:last-child{border:none;}
+.fin-item .l{font-size:10px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px;}
+.fin-item .v{font-family:var(--mono);font-size:14px;font-weight:700;}
+.v-income{color:var(--gold);}
+.v-comm{color:var(--amber);}
+.v-profit{color:var(--green);}
+.fin-flow{display:flex;flex-direction:column;gap:6px;padding:13px;background:var(--bg3);border-radius:var(--r8);margin-bottom:11px;}
+.ff-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+.ff-row .lbl{color:var(--txt2);}
+.ff-row .val{font-family:var(--mono);font-weight:600;}
+.ff-row.total{border-top:1px solid var(--br);padding-top:8px;margin-top:3px;}
+.ff-row.total .val{color:var(--green);font-size:16px;}
+.val-neg{color:var(--red);}
+.val-amber{color:var(--amber);}
+.val-gold{color:var(--gold);}
+.rep-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px;}
+@media(min-width:560px){.rep-stats{grid-template-columns:repeat(4,1fr);}}
+.rs{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r8);padding:13px;}
+.rs .v{font-family:var(--syne);font-size:18px;font-weight:800;color:var(--gold);}
+.rs .l{font-size:10px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px;}
+
+/* STOK */
+.stok-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;}
+@media(min-width:560px){.stok-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:860px){.stok-grid{grid-template-columns:repeat(4,1fr);}}
+.sk-card{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);padding:14px;transition:border-color .2s;}
+.sk-card.low{border-color:rgba(224,91,91,.4)!important;}
+.sk-icon{font-size:24px;margin-bottom:6px;}
+.sk-name{font-size:13px;font-weight:600;margin-bottom:2px;}
+.sk-cat{font-size:10px;color:var(--txt3);margin-bottom:9px;}
+.sk-num{font-family:var(--syne);font-size:28px;font-weight:800;color:var(--gold);}
+.sk-card.low .sk-num{color:var(--red);}
+.sk-min{font-size:11px;color:var(--txt3);}
+.sk-alert{display:inline-block;background:var(--rdim);color:var(--red);font-size:10px;padding:1px 7px;border-radius:10px;margin-left:4px;}
+.sk-btns{display:flex;gap:5px;margin-top:9px;}
+.sk-btn{flex:1;padding:6px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;
+  border:1.5px solid var(--br);background:var(--bg3);color:var(--txt2);text-align:center;}
+.sk-btn:active{border-color:var(--gold);color:var(--gold);}
+
+/* SETTINGS */
+.set-section{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--r12);margin-bottom:12px;overflow:hidden;}
+.set-hd{padding:13px 15px;border-bottom:1px solid var(--br);font-family:var(--syne);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.set-bd{padding:15px;}
+.set-inp{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:11px 12px;border-radius:var(--r8);font-size:14px;outline:none;margin-bottom:8px;}
+.set-inp:focus{border-color:var(--gold);}
+
+/* MODALS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;
+  display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
+@media(min-width:560px){.overlay{align-items:center;padding:16px;}}
+.overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r16) var(--r16) 0 0;
+  width:100%;max-height:92vh;overflow-y:auto;}
+@media(min-width:560px){.modal{border-radius:var(--r16);max-width:480px;max-height:88vh;}
+  .modal.wide{max-width:600px;}}
+.modal-hd{padding:16px 18px;border-bottom:1px solid var(--br);display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:10;}
+.modal-title{font-family:var(--syne);font-size:16px;font-weight:800;}
+.modal-x{background:var(--bg3);border:none;color:var(--txt2);width:28px;height:28px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.modal-bd{padding:18px;}
+.modal-ft{padding:13px 18px;border-top:1px solid var(--br);display:flex;gap:8px;justify-content:flex-end;}
+.mfi{margin-bottom:12px;}
+.mfi label{display:block;font-size:11px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:5px;}
+.mfi input,.mfi select{width:100%;background:var(--bg3);border:1.5px solid var(--br2);color:var(--txt);
+  padding:11px 12px;border-radius:var(--r8);font-size:14px;outline:none;}
+.mfi input:focus,.mfi select:focus{border-color:var(--gold);}
+.mfi input::placeholder{color:var(--txt3);}
+
+/* STRUK */
+.struk{font-family:var(--mono);font-size:12px;line-height:1.9;background:var(--bg3);border-radius:var(--r8);padding:16px;}
+.struk-hd{text-align:center;border-bottom:1px dashed var(--br2);padding-bottom:10px;margin-bottom:10px;}
+.struk-hd h2{font-family:var(--syne);font-size:19px;font-weight:800;color:var(--gold);}
+.struk-row{display:flex;justify-content:space-between;}
+.struk-total{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--gold);}
+.struk-ft{text-align:center;color:var(--txt3);font-size:11px;margin-top:11px;}
+
+/* BUTTONS */
+.btn-p{background:var(--gold);color:#0d0d10;border:none;padding:10px 18px;border-radius:var(--r8);
+  font-family:var(--syne);font-size:14px;font-weight:800;}
+.btn-p:active{transform:scale(.97);}
+.btn-g{background:transparent;border:1.5px solid var(--br2);color:var(--txt2);
+  padding:9px 16px;border-radius:var(--r8);font-size:13px;font-weight:600;}
+.btn-g:hover{border-color:var(--gold);color:var(--gold);}
+.btn-danger{background:var(--rdim);border:1.5px solid rgba(224,91,91,.3);color:var(--red);
+  padding:9px 16px;border-radius:var(--r8);font-size:13px;font-weight:600;}
+.empty-state{text-align:center;padding:44px 18px;color:var(--txt3);}
+.empty-state .ei{font-size:40px;margin-bottom:10px;opacity:.5;}
+.empty-state p{font-size:13px;}
+
+/* TOAST */
+.toast-stack{position:fixed;bottom:calc(var(--bnavh) + 10px);left:0;right:0;
+  display:flex;flex-direction:column;align-items:center;gap:7px;z-index:9999;pointer-events:none;}
+@media(min-width:768px){.toast-stack{bottom:18px;left:auto;right:18px;align-items:flex-end;}}
+.toast{background:var(--bg3);border:1px solid var(--br2);border-radius:var(--r12);
+  padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:8px;
+  transform:translateY(80px);opacity:0;transition:all .3s ease;max-width:300px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);pointer-events:auto;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok{border-color:rgba(76,186,125,.4);}
+.toast.err{border-color:rgba(224,91,91,.4);}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-logo">&#9986;</div>
+      <h1>Mamang<em>Raja</em> Barber</h1>
+      <p>Sistem Kasir &amp; Manajemen</p>
+    </div>
+    <div class="login-card">
+      <div class="role-tabs">
+        <div class="role-tab on" id="tab-op" onclick="switchRole('operator')">Operator</div>
+        <div class="role-tab" id="tab-ad" onclick="switchRole('admin')">Admin</div>
+      </div>
+      <div class="login-form">
+        <div id="login-err" class="login-err"></div>
+        <div id="op-fields">
+          <label class="lbl">Username</label>
+          <input class="linput" id="l-user" placeholder="operator" autocomplete="username">
+          <label class="lbl">Password</label>
+          <input class="linput" id="l-pass" type="password" placeholder="&#9679;&#9679;&#9679;&#9679;" autocomplete="current-password">
+        </div>
+        <div id="ad-fields" style="display:none">
+          <label class="lbl">Username Admin</label>
+          <input class="linput" id="l-auser" placeholder="admin" autocomplete="username">
+          <label class="lbl">Password Admin</label>
+          <input class="linput" id="l-apass" type="password" placeholder="&#9679;&#9679;&#9679;&#9679;" autocomplete="current-password">
+        </div>
+        <button class="btn-login" onclick="doLogin()">Masuk</button>
+        <div class="login-hint">
+          <strong>Default Login:</strong><br>
+          Operator: <code>operator</code> / <code>1234</code><br>
+          Admin: <code>admin</code> / <code>admin123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup-screen">
+  <div class="setup-wrap">
+    <div class="setup-top">
+      <div class="setup-logo">&#9986;</div>
+      <h1>Mamang<em>Raja</em> Barber</h1>
+      <p>Setup awal — hanya sekali</p>
+    </div>
+    <div class="step-dots">
+      <div class="sdot on" id="sd1"></div>
+      <div class="sdot" id="sd2"></div>
+      <div class="sdot" id="sd3"></div>
+      <div class="sdot" id="sd4"></div>
+    </div>
+    <!-- Step 1 -->
+    <div id="step1">
+      <div class="scard">
+        <div class="scard-hd"><div class="scard-num">1</div><div class="scard-title">Info Toko &amp; Akun</div></div>
+        <div class="scard-bd">
+          <div class="fi"><label>Nama Barbershop</label><input id="s-name" value="MamangRaja Barber"></div>
+          <div class="g2">
+            <div class="fi"><label>Kota</label><input id="s-city" value="Bandung"></div>
+            <div class="fi"><label>WhatsApp</label><input id="s-phone" value="081234567890"></div>
+          </div>
+          <div class="fi"><label>Alamat</label><input id="s-addr" value="Jl. Setiabudhi No. 12, Bandung"></div>
+          <div class="fi"><label>Tagline</label><input id="s-tagline" value="Gaya Terbaik, Harga Terjangkau"></div>
+          <div class="g2">
+            <div class="fi"><label>Username Operator</label><input id="s-opuser" value="operator"></div>
+            <div class="fi"><label>Password Operator</label><input id="s-oppass" type="password" value="1234"></div>
+          </div>
+          <div class="g2">
+            <div class="fi"><label>Username Admin</label><input id="s-aduser" value="admin"></div>
+            <div class="fi"><label>Password Admin</label><input id="s-adpass" type="password" value="admin123"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scard" style="overflow:hidden">
+        <div class="setup-nav" style="border:none;padding:16px 18px;">
+          <div></div>
+          <button class="btn-snext" onclick="goSetup(2)">Lanjut</button>
+        </div>
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div id="step2" style="display:none">
+      <div class="scard">
+        <div class="scard-hd"><div class="scard-num">2</div><div class="scard-title">Google Sheet Database</div></div>
+        <div class="scard-bd">
+          <div class="ibox">
+            <strong>Cara setup (opsional):</strong><br>
+            1. Buka <a href="https://script.google.com" target="_blank">script.google.com</a> &rarr; New Project<br>
+            2. Klik tombol "Salin Script" &rarr; Paste &rarr; Ctrl+S<br>
+            3. Deploy &rarr; Web App &rarr; Execute: Me &rarr; Access: Anyone<br>
+            4. Copy URL &rarr; Paste di bawah
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="btn-g" onclick="showScript()" style="flex:1;">Salin Script GAS</button>
+            <button class="btn-g" onclick="dlScript()">Download</button>
+          </div>
+          <div class="fi"><label>Web App URL (opsional)</label>
+            <input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <button class="btn-g" onclick="testConn()" style="width:100%;margin-bottom:4px;">Test Koneksi</button>
+          <div id="test-result" class="test-result"></div>
+        </div>
+      </div>
+      <div class="scard" style="overflow:hidden">
+        <div class="setup-nav" style="border:none;padding:16px 18px;">
+          <button class="btn-sback" onclick="goSetup(1)">Kembali</button>
+          <button class="btn-snext" onclick="goSetup(3)">Lanjut</button>
+        </div>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div id="step3" style="display:none">
+      <div class="scard">
+        <div class="scard-hd"><div class="scard-num">3</div><div class="scard-title">Tim Barber</div></div>
+        <div class="scard-bd">
+          <div class="fi"><label>Nama Barber (pisah koma)</label>
+            <input id="s-barbers" value="Asep, Deni, Rizky, Fajar">
+          </div>
+          <div class="g2">
+            <div class="fi"><label>% Komisi Barber</label><input type="number" id="s-comm" value="40" min="0" max="100"></div>
+            <div class="fi"><label>Jam Buka</label><input id="s-hours" value="09:00 - 21:00"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scard" style="overflow:hidden">
+        <div class="setup-nav" style="border:none;padding:16px 18px;">
+          <button class="btn-sback" onclick="goSetup(2)">Kembali</button>
+          <button class="btn-snext" onclick="goSetup(4)">Lanjut</button>
+        </div>
+      </div>
+    </div>
+    <!-- Step 4 -->
+    <div id="step4" style="display:none">
+      <div class="scard">
+        <div class="scard-hd"><div class="scard-num">4</div><div class="scard-title">Siap Digunakan!</div></div>
+        <div class="scard-bd">
+          <div class="checklist">
+            <div class="citem"><div class="ccheck">&#10003;</div> Info toko &amp; akun login terkonfigurasi</div>
+            <div class="citem"><div class="ccheck">&#10003;</div> Google Sheet database siap (opsional)</div>
+            <div class="citem"><div class="ccheck">&#10003;</div> Tim barber &amp; komisi terpasang</div>
+            <div class="citem"><div class="ccheck">&#10003;</div> Kasir, antrian &amp; laporan keuangan aktif</div>
+            <div class="citem"><div class="ccheck">&#10003;</div> Mode operator &amp; admin aktif</div>
+          </div>
+        </div>
+      </div>
+      <div class="scard" style="overflow:hidden">
+        <div class="setup-nav" style="border:none;padding:16px 18px;">
+          <button class="btn-sback" onclick="goSetup(3)">Kembali</button>
+          <button class="btn-snext" onclick="finishSetup()" style="font-size:18px;">Mulai Sekarang!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="tb-logo">&#9986;</div>
+    <div class="tb-info">
+      <div class="tb-name" id="tb-name">MamangRaja</div>
+      <div class="tb-role" id="tb-role">Loading...</div>
+    </div>
+    <div class="tb-right">
+      <span class="tb-time" id="tb-time"></span>
+      <div class="tb-sync" id="tb-sync" onclick="syncAll()" title="Sync">&#8635;</div>
+      <div class="tb-user" id="tb-user" onclick="toggleUmenu()">A</div>
+    </div>
+    <div class="umenu" id="umenu">
+      <div class="umenu-info">
+        <div class="umenu-name" id="um-name">—</div>
+        <div class="umenu-role" id="um-role">—</div>
+      </div>
+      <div class="umenu-item" onclick="toggleUmenu()">Profil Saya</div>
+      <div class="umenu-item danger" onclick="doLogout()">Keluar</div>
+    </div>
+  </div>
+
+  <!-- Desktop Sidebar -->
+  <div id="sidebar"></div>
+
+  <!-- App Body -->
+  <div class="app-body">
+
+    <!-- DASHBOARD -->
+    <div class="page show" id="pg-dashboard">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-icon">&#128176;</div><div class="kpi-val" id="kpi-omzet">Rp 0</div><div class="kpi-lbl">Omzet Hari Ini</div><div class="kpi-sub" id="kpi-sub1">0 transaksi</div></div>
+        <div class="kpi"><div class="kpi-icon">&#128181;</div><div class="kpi-val" id="kpi-bersih">Rp 0</div><div class="kpi-lbl">Pendapatan Bersih</div><div class="kpi-sub" id="kpi-sub2">Setelah fee barber</div></div>
+        <div class="kpi"><div class="kpi-icon">&#128693;</div><div class="kpi-val" id="kpi-queue">0</div><div class="kpi-lbl">Antrian Aktif</div><div class="kpi-sub" id="kpi-sub3">0 dilayani</div></div>
+        <div class="kpi"><div class="kpi-icon">&#9986;</div><div class="kpi-val" id="kpi-barbers">0</div><div class="kpi-lbl">Barber Tersedia</div><div class="kpi-sub" id="kpi-sub4">dari 0 total</div></div>
+      </div>
+      <div class="dash-2col">
+        <div class="card"><div class="card-hd"><span class="card-title">STATUS BARBER</span></div><div class="card-bd" id="dash-barbers"></div></div>
+        <div class="card"><div class="card-hd"><span class="card-title">LAYANAN TERPOPULER</span></div><div class="card-bd" id="dash-svcs"></div></div>
+      </div>
+      <div class="card" style="margin-top:10px;">
+        <div class="card-hd"><span class="card-title">JAM TERSIBUK</span><span style="font-size:11px;color:var(--txt3);font-family:var(--mono)">Hari ini</span></div>
+        <div class="card-bd"><div class="hbars" id="hbars"></div><div class="hlbls" id="hlbls"></div></div>
+      </div>
+    </div>
+
+    <!-- KASIR -->
+    <div class="page" id="pg-kasir">
+      <div class="pos-wrap">
+        <div class="pos-left">
+          <div class="tab-pills">
+            <button class="tpill on" onclick="switchPosTab('layanan',this)">Layanan</button>
+            <button class="tpill" onclick="switchPosTab('produk',this)">Produk</button>
+          </div>
+          <div id="pos-layanan"><div class="slbl">Pilih Layanan</div><div class="items-grid" id="svc-grid"></div></div>
+          <div id="pos-produk" style="display:none"><div class="slbl">Tambah Produk</div><div class="items-grid" id="prod-grid"></div></div>
+        </div>
+        <div class="pos-right">
+          <div class="cart">
+            <div class="cart-hd"><h3>Struk Transaksi</h3></div>
+            <div class="cart-items" id="cart-items"><div class="cart-empty">Pilih layanan untuk mulai</div></div>
+            <div class="cart-foot">
+              <input class="cf-in" id="cf-cust" placeholder="Nama pelanggan (opsional)">
+              <input class="cf-in" id="cf-phone" placeholder="No HP (opsional)" style="font-family:var(--mono)">
+              <select class="cf-sel" id="cf-barber"><option value="">-- Pilih Barber --</option></select>
+              <div class="voucher-wrap"><input id="voucher" placeholder="Kode voucher / diskon %"><button onclick="applyVoucher()">Pakai</button></div>
+              <div class="slbl" style="margin-top:8px;">Metode Bayar</div>
+              <div class="pay-grid">
+                <div class="popt on" onclick="setPay(this,'cash')">Cash</div>
+                <div class="popt" onclick="setPay(this,'qris')">QRIS</div>
+                <div class="popt" onclick="setPay(this,'transfer')">Transfer</div>
+              </div>
+              <div class="div-line"></div>
+              <div class="cf-row"><span>Subtotal</span><span id="cf-sub">Rp 0</span></div>
+              <div class="cf-row" id="disc-row" style="display:none;color:var(--green)"><span>Diskon</span><span id="cf-disc">Rp 0</span></div>
+              <div class="cf-total-row"><span class="cf-total-lbl">TOTAL</span><span class="cf-total-val" id="cf-total">Rp 0</span></div>
+              <button class="btn-bayar" id="btn-bayar" onclick="checkout()" disabled>BAYAR</button>
+              <button onclick="clearCart()" style="width:100%;background:transparent;border:none;color:var(--txt3);font-size:12px;padding:7px;margin-top:3px;">Kosongkan struk</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTRIAN -->
+    <div class="page" id="pg-antrian">
+      <div class="qb-grid" id="qb-grid"></div>
+      <div class="queue-form">
+        <div class="qf-f"><label>Nama Pelanggan</label><input id="qa-name" placeholder="Nama..."></div>
+        <div class="qf-f"><label>Layanan</label><select id="qa-svc"></select></div>
+        <div class="qf-f"><label>Barber</label><select id="qa-barber"></select></div>
+        <button class="btn-addq" onclick="addQueue()">+ Antrian</button>
+      </div>
+      <div class="tbl-wrap"><div class="tbl-scroll">
+        <table><thead><tr><th>No.</th><th>Nama</th><th>Layanan</th><th>Barber</th><th>Masuk</th><th>Est.</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="queue-body"></tbody></table>
+      </div></div>
+    </div>
+
+    <!-- PELANGGAN -->
+    <div class="page" id="pg-pelanggan">
+      <div class="search-bar">
+        <input id="cust-search" placeholder="Cari nama / no HP..." oninput="filterCust()">
+        <button class="btn-p" onclick="openModal('m-addcust')">+ Baru</button>
+      </div>
+      <div class="cust-grid" id="cust-grid"></div>
+    </div>
+
+    <!-- BARBER -->
+    <div class="page" id="pg-barber">
+      <div class="pg-hdrow"><div></div><button class="btn-p" onclick="openModal('m-addbarber')">+ Barber</button></div>
+      <div class="barber-grid" id="barber-grid"></div>
+    </div>
+
+    <!-- LAPORAN (ADMIN) -->
+    <div class="page" id="pg-laporan">
+      <div class="rep-filters">
+        <select id="rep-period" onchange="loadReport()">
+          <option value="today">Hari Ini</option>
+          <option value="week">7 Hari Terakhir</option>
+          <option value="month">Bulan Ini</option>
+          <option value="custom">Pilih Tanggal</option>
+        </select>
+        <input type="date" id="rep-from" style="display:none" onchange="loadReport()">
+        <input type="date" id="rep-to" style="display:none" onchange="loadReport()">
+        <button class="btn-g" onclick="exportCSV()">Export CSV</button>
+      </div>
+      <!-- Ringkasan -->
+      <div class="fin-card">
+        <div class="fin-top">
+          <div class="fin-top-lbl">Total Omzet Kotor</div>
+          <div class="fin-top-val" id="fin-omzet">Rp 0</div>
+          <div class="fin-top-sub" id="fin-sub">0 transaksi</div>
+        </div>
+        <div class="fin-grid">
+          <div class="fin-item"><div class="l">Fee Barber</div><div class="v v-comm" id="fin-comm">Rp 0</div></div>
+          <div class="fin-item"><div class="l">Pendapatan Bersih</div><div class="v v-profit" id="fin-net">Rp 0</div></div>
+          <div class="fin-item"><div class="l">Cash</div><div class="v v-income" id="fin-cash">Rp 0</div></div>
+          <div class="fin-item"><div class="l">Non-Cash</div><div class="v v-income" id="fin-noncash">Rp 0</div></div>
+        </div>
+      </div>
+      <!-- Alur Keuangan -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">LAPORAN KEUANGAN DETAIL</span></div>
+        <div class="card-bd">
+          <div class="fin-flow">
+            <div class="ff-row"><span class="lbl">Omzet Bruto (sebelum diskon)</span><span class="val val-gold" id="fl-gross">Rp 0</span></div>
+            <div class="ff-row"><span class="lbl">Total Diskon / Voucher</span><span class="val val-neg" id="fl-disc">Rp 0</span></div>
+            <div class="ff-row" style="border-top:1px solid var(--br);padding-top:8px;margin-top:3px;"><span class="lbl">Omzet Bersih (setelah diskon)</span><span class="val val-gold" id="fl-net-disc">Rp 0</span></div>
+            <div class="ff-row" style="margin-top:5px;"><span class="lbl">Total Fee Barber (<span id="fl-comm-pct">40</span>%)</span><span class="val val-amber" id="fl-comm">Rp 0</span></div>
+            <div class="ff-row total"><span class="lbl" style="font-weight:700;color:var(--txt)">Pendapatan Bersih Toko</span><span class="val" id="fl-profit">Rp 0</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Komisi Barber -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">FEE &amp; KOMISI PER BARBER</span></div>
+        <div class="card-bd p0"><div class="tbl-scroll">
+          <table><thead><tr><th>Barber</th><th>Cust</th><th>Omzet</th><th>Fee (<span id="comm-pct-hd">40</span>%)</th><th>Terlaris</th></tr></thead>
+          <tbody id="barber-comm-tbl"></tbody></table>
+        </div></div>
+      </div>
+      <!-- Metode Bayar -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">REKAP METODE BAYAR</span></div>
+        <div class="card-bd"><div class="fin-flow" id="pay-summary"></div></div>
+      </div>
+      <!-- Transaksi -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">RIWAYAT TRANSAKSI</span></div>
+        <div class="card-bd p0"><div class="tbl-scroll">
+          <table><thead><tr><th>Waktu</th><th>Pelanggan</th><th>Layanan</th><th>Barber</th><th>Bayar</th><th>Bruto</th><th>Fee</th><th>Bersih</th></tr></thead>
+          <tbody id="rep-trans-tbl"></tbody></table>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- STOK (ADMIN) -->
+    <div class="page" id="pg-stok">
+      <div class="pg-hdrow"><div></div><button class="btn-p" onclick="openModal('m-addprod')">+ Produk</button></div>
+      <div class="stok-grid" id="stok-grid"></div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">RIWAYAT STOK</span></div>
+        <div class="card-bd p0"><div class="tbl-scroll">
+          <table><thead><tr><th>Tanggal</th><th>Produk</th><th>Jenis</th><th>Qty</th><th>Sisa</th></tr></thead>
+          <tbody id="stok-hist"></tbody></table>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- SETELAN (ADMIN) -->
+    <div class="page" id="pg-settings">
+      <div class="set-section">
+        <div class="set-hd">Info Toko</div>
+        <div class="set-bd">
+          <div class="g2">
+            <div><label class="lbl">Nama Toko</label><input class="set-inp" id="set-name"></div>
+            <div><label class="lbl">WhatsApp</label><input class="set-inp" id="set-phone"></div>
+          </div>
+          <div class="g2">
+            <div><label class="lbl">% Komisi</label><input type="number" class="set-inp" id="set-comm"></div>
+            <div><label class="lbl">Kota</label><input class="set-inp" id="set-city"></div>
+          </div>
+          <label class="lbl">URL Google Sheet</label>
+          <input class="set-inp" id="set-url" style="font-family:var(--mono);font-size:12px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button class="btn-p" onclick="saveSettings()">Simpan</button>
+            <button class="btn-g" onclick="testConn2()">Test Koneksi</button>
+            <button class="btn-g" onclick="showScript()">Script GAS</button>
+          </div>
+        </div>
+      </div>
+      <div class="set-section">
+        <div class="set-hd">Akun Login</div>
+        <div class="set-bd">
+          <div class="g2">
+            <div><label class="lbl">User Operator</label><input class="set-inp" id="set-opuser"></div>
+            <div><label class="lbl">Pass Operator</label><input type="password" class="set-inp" id="set-oppass"></div>
+          </div>
+          <div class="g2">
+            <div><label class="lbl">User Admin</label><input class="set-inp" id="set-aduser"></div>
+            <div><label class="lbl">Pass Admin</label><input type="password" class="set-inp" id="set-adpass"></div>
+          </div>
+          <button class="btn-p" onclick="saveAccounts()">Simpan Akun</button>
+        </div>
+      </div>
+      <div class="set-section">
+        <div class="set-hd">Daftar Layanan</div>
+        <div class="set-bd">
+          <div id="svc-list-set"></div>
+          <button class="btn-p" style="margin-top:9px;" onclick="openModal('m-addsvc')">+ Tambah Layanan</button>
+        </div>
+      </div>
+      <div class="set-section">
+        <div class="set-hd">Data &amp; Backup</div>
+        <div class="set-bd" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-g" onclick="exportJSON()">Backup JSON</button>
+          <button class="btn-danger" onclick="resetAll()">Reset Aplikasi</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app-body -->
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav" id="bottom-nav"></div>
+</div>
+
+<!-- MODALS -->
+<div class="overlay" id="m-script">
+  <div class="modal wide">
+    <div class="modal-hd"><span class="modal-title">Google Apps Script</span><button class="modal-x" onclick="closeModal('m-script')">x</button></div>
+    <div class="modal-bd">
+      <div class="ibox">
+        <strong>Langkah Deploy:</strong><br>
+        1. <a href="https://script.google.com" target="_blank">script.google.com</a> &rarr; New Project<br>
+        2. Hapus kode lama &rarr; Paste script di bawah &rarr; Ctrl+S<br>
+        3. Deploy &rarr; New Deployment &rarr; Web App &rarr; Execute: Me &rarr; Access: Anyone<br>
+        4. Deploy &rarr; Authorize &rarr; Allow &rarr; Copy URL
+      </div>
+      <textarea id="script-ta" style="width:100%;height:220px;background:var(--bg);border:1.5px solid var(--br);color:#7ec8a0;font-family:var(--mono);font-size:11px;padding:12px;border-radius:var(--r8);resize:none;line-height:1.7;" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:9px;">
+        <button class="btn-p" onclick="copyScript()" style="flex:1;">Copy Semua</button>
+        <button class="btn-g" onclick="dlScript()">Download .gs</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="m-struk">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-title">Struk Transaksi</span><button class="modal-x" onclick="closeModal('m-struk')">x</button></div>
+    <div class="modal-bd"><div class="struk" id="struk-content"></div></div>
+    <div class="modal-ft">
+      <button class="btn-g" onclick="printStruk()">Print</button>
+      <button class="btn-g" onclick="waStruk()">WhatsApp</button>
+      <button class="btn-p" onclick="closeModal('m-struk');clearCart()">Transaksi Baru</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="m-addcust">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-title">Pelanggan Baru</span><button class="modal-x" onclick="closeModal('m-addcust')">x</button></div>
+    <div class="modal-bd">
+      <div class="mfi"><label>Nama</label><input id="ac-name"></div>
+      <div class="mfi"><label>No HP</label><input id="ac-phone" style="font-family:var(--mono)"></div>
+      <div class="mfi"><label>Catatan / Preferensi</label><input id="ac-note" placeholder="Fade pendek, suka pomade..."></div>
+    </div>
+    <div class="modal-ft"><button class="btn-g" onclick="closeModal('m-addcust')">Batal</button><button class="btn-p" onclick="saveCust()">Simpan</button></div>
+  </div>
+</div>
+<div class="overlay" id="m-custdetail">
+  <div class="modal wide">
+    <div class="modal-hd"><span class="modal-title">Detail Pelanggan</span><button class="modal-x" onclick="closeModal('m-custdetail')">x</button></div>
+    <div class="modal-bd" id="custdetail-bd"></div>
+  </div>
+</div>
+<div class="overlay" id="m-addbarber">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-title">Tambah Barber</span><button class="modal-x" onclick="closeModal('m-addbarber')">x</button></div>
+    <div class="modal-bd">
+      <div class="mfi"><label>Nama</label><input id="ab-name"></div>
+      <div class="mfi"><label>Spesialisasi</label><input id="ab-spec" placeholder="Fade, Classic, Modern..."></div>
+    </div>
+    <div class="modal-ft"><button class="btn-g" onclick="closeModal('m-addbarber')">Batal</button><button class="btn-p" onclick="saveBarber()">Simpan</button></div>
+  </div>
+</div>
+<div class="overlay" id="m-addprod">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-title">Tambah Produk</span><button class="modal-x" onclick="closeModal('m-addprod')">x</button></div>
+    <div class="modal-bd">
+      <div class="mfi"><label>Nama</label><input id="ap-name"></div>
+      <div class="g2">
+        <div class="mfi"><label>Kategori</label><select id="ap-cat"><option>Pomade</option><option>Shampoo</option><option>Tonic</option><option>Wax</option><option>Vitamin</option><option>Lainnya</option></select></div>
+        <div class="mfi"><label>Emoji Icon</label><input id="ap-icon" value="P" maxlength="2"></div>
+      </div>
+      <div class="g2">
+        <div class="mfi"><label>Harga Jual</label><input type="number" id="ap-price"></div>
+        <div class="mfi"><label>Stok Awal</label><input type="number" id="ap-stock"></div>
+      </div>
+      <div class="mfi"><label>Min Stok (Alert)</label><input type="number" id="ap-min" value="5"></div>
+    </div>
+    <div class="modal-ft"><button class="btn-g" onclick="closeModal('m-addprod')">Batal</button><button class="btn-p" onclick="saveProd()">Simpan</button></div>
+  </div>
+</div>
+<div class="overlay" id="m-addsvc">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-title">Tambah Layanan</span><button class="modal-x" onclick="closeModal('m-addsvc')">x</button></div>
+    <div class="modal-bd">
+      <div class="mfi"><label>Nama Layanan</label><input id="asv-name"></div>
+      <div class="g2">
+        <div class="mfi"><label>Icon (1-2 huruf)</label><input id="asv-icon" value="S" maxlength="2"></div>
+        <div class="mfi"><label>Harga</label><input type="number" id="asv-price"></div>
+      </div>
+      <div class="mfi"><label>Durasi (menit)</label><input type="number" id="asv-dur" value="30"></div>
+    </div>
+    <div class="modal-ft"><button class="btn-g" onclick="closeModal('m-addsvc')">Batal</button><button class="btn-p" onclick="saveSvc()">Simpan</button></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+var CFG = {
+  name:'MamangRaja Barber', city:'Bandung', phone:'081234567890',
+  addr:'Jl. Setiabudhi No. 12, Bandung', tagline:'Gaya Terbaik, Harga Terjangkau',
+  url:'', comm:40, barbers:['Asep','Deni','Rizky','Fajar'], done:false,
+  accounts:{ operator:{user:'operator',pass:'1234'}, admin:{user:'admin',pass:'admin123'} }
+};
+var SVCS = [
+  {id:'sv1',name:'Potong Rambut',icon:'P',price:35000,dur:30},
+  {id:'sv2',name:'Cukur Jenggot',icon:'C',price:25000,dur:20},
+  {id:'sv3',name:'Creambath',icon:'CR',price:75000,dur:45},
+  {id:'sv4',name:'Hair Coloring',icon:'HC',price:150000,dur:60},
+  {id:'sv5',name:'Paket Hemat',icon:'PH',price:55000,dur:45},
+  {id:'sv6',name:'Cuci Rambut',icon:'CR',price:20000,dur:15},
+  {id:'sv7',name:'Smoothing',icon:'SM',price:200000,dur:90},
+  {id:'sv8',name:'Pijat Kepala',icon:'PJ',price:30000,dur:20},
+  {id:'sv9',name:'Keriting',icon:'KR',price:180000,dur:75}
+];
+var PRODS = [
+  {id:'p1',name:'Pomade Classic',cat:'Pomade',icon:'Po',price:50000,stock:15,min:3},
+  {id:'p2',name:'Shampoo Pro',cat:'Shampoo',icon:'Sh',price:35000,stock:10,min:5},
+  {id:'p3',name:'Hair Tonic',cat:'Tonic',icon:'To',price:40000,stock:8,min:4},
+  {id:'p4',name:'Pomade Matte',cat:'Pomade',icon:'Pm',price:55000,stock:6,min:3},
+  {id:'p5',name:'Wax Strong',cat:'Wax',icon:'Wx',price:45000,stock:2,min:3}
+];
+var BARBERS=[],TRANS=[],CUSTS=[],QUEUE=[],STOK_HIST=[];
+var qCounter=1,lastReceipt=null;
+var SESSION={role:'',user:'',loggedIn:false};
+var cart={items:[],pay:'cash',disc:0,discType:'fixed'};
+var loginRole='operator';
+
+var NAV=[
+  {id:'dashboard',icon:'D',label:'Dashboard',roles:['operator','admin']},
+  {id:'kasir',    icon:'K',label:'Kasir',    roles:['operator','admin']},
+  {id:'antrian',  icon:'A',label:'Antrian',  roles:['operator','admin'],badge:true},
+  {id:'pelanggan',icon:'P',label:'Pelanggan',roles:['operator','admin']},
+  {id:'barber',   icon:'B',label:'Barber',   roles:['operator','admin']},
+  {id:'laporan',  icon:'L',label:'Laporan',  roles:['admin']},
+  {id:'stok',     icon:'S',label:'Stok',     roles:['admin']},
+  {id:'settings', icon:'G',label:'Setelan',  roles:['admin']}
+];
+
+// ============================================================
+// LOGIN
+// ============================================================
+function switchRole(r){
+  loginRole=r;
+  ge('tab-op').classList.toggle('on',r==='operator');
+  ge('tab-ad').classList.toggle('on',r==='admin');
+  ge('op-fields').style.display=r==='operator'?'':'none';
+  ge('ad-fields').style.display=r==='admin'?'':'none';
+}
+function doLogin(){
+  var errEl=ge('login-err'); errEl.style.display='none';
+  var u,p;
+  if(loginRole==='operator'){
+    u=gv('l-user');p=gv('l-pass');
+    if(u===CFG.accounts.operator.user&&p===CFG.accounts.operator.pass){
+      SESSION={role:'operator',user:u,loggedIn:true};startApp();
+    } else {errEl.style.display='block';errEl.textContent='Username atau password salah.';}
+  } else {
+    u=gv('l-auser');p=gv('l-apass');
+    if(u===CFG.accounts.admin.user&&p===CFG.accounts.admin.pass){
+      SESSION={role:'admin',user:u,loggedIn:true};startApp();
+    } else {errEl.style.display='block';errEl.textContent='Username atau password admin salah.';}
+  }
+}
+function doLogout(){
+  SESSION={role:'',user:'',loggedIn:false};
+  ge('app').classList.remove('show');
+  ge('login-screen').style.display='flex';
+  ge('umenu').classList.remove('show');
+  toast('Berhasil keluar','ok');
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){var ls=ge('login-screen');if(ls&&ls.style.display!=='none')doLogin();}});
+
+// ============================================================
+// SETUP
+// ============================================================
+var curStep=1;
+function goSetup(n){
+  ge('step'+curStep).style.display='none';
+  ge('step'+n).style.display='block';
+  [1,2,3,4].forEach(function(i){
+    var el=ge('sd'+i);
+    if(el) el.className='sdot'+(i===n?' on':i<n?' done':'');
+  });
+  curStep=n;
+}
+function testConn(){
+  var url=gv('s-url'); var el=ge('test-result');
+  if(!url){el.style.display='block';el.className='test-result tr-err';el.textContent='Masukkan URL dulu';return;}
+  el.style.display='block';el.className='test-result';el.textContent='Menghubungkan...';
+  fetch(url+'?action=ping').then(function(r){return r.json();}).then(function(d){
+    if(d.status==='ok'){el.className='test-result tr-ok';el.textContent='OK: '+d.message;}
+    else{el.className='test-result tr-err';el.textContent='Error: '+d.message;}
+  }).catch(function(){el.className='test-result tr-err';el.textContent='Gagal. Cek URL dan izin "Anyone".';});
+}
+function finishSetup(){
+  CFG.name=gv('s-name')||CFG.name;
+  CFG.city=gv('s-city')||CFG.city;
+  CFG.phone=gv('s-phone')||CFG.phone;
+  CFG.addr=gv('s-addr')||CFG.addr;
+  CFG.tagline=gv('s-tagline')||CFG.tagline;
+  CFG.url=gv('s-url')||CFG.url;
+  CFG.comm=parseInt(gv('s-comm'))||40;
+  CFG.barbers=gv('s-barbers').split(',').map(function(b){return b.trim();}).filter(Boolean);
+  CFG.accounts={
+    operator:{user:gv('s-opuser')||'operator',pass:gv('s-oppass')||'1234'},
+    admin:{user:gv('s-aduser')||'admin',pass:gv('s-adpass')||'admin123'}
+  };
+  CFG.done=true;
+  saveCFG(); initBarbers();
+  ge('setup-screen').classList.remove('show');
+  ge('login-screen').style.display='flex';
+  toast('Setup selesai! Silakan login.','ok');
+}
+
+// ============================================================
+// INIT APP
+// ============================================================
+function startApp(){
+  ge('login-screen').style.display='none';
+  ge('app').classList.add('show');
+  loadLocal();
+  st('tb-name',CFG.name.split(' ')[0]);
+  st('tb-role',SESSION.role==='admin'?'Admin':'Operator');
+  st('um-name',SESSION.user);
+  st('um-role',SESSION.role==='admin'?'Administrator':'Operator Kasir');
+  var initials=SESSION.user?SESSION.user[0].toUpperCase():'U';
+  ge('tb-user').textContent=initials;
+  buildNav(); updateClock(); setInterval(updateClock,30000);
+  renderDash(); renderPOS(); renderQueue();
+  renderCusts(); renderBarbers(); renderStok();
+  loadReport(); renderSettings(); updateQBadge();
+  if(CFG.url) syncAll();
+}
+function initBarbers(){
+  var saved=ls('bos_barbers');
+  if(saved){
+    var existing=JSON.parse(saved);
+    BARBERS=CFG.barbers.map(function(n){
+      var f=existing.find(function(b){return b.name===n;});
+      return f||{id:'B'+Date.now()+Math.random(),name:n,spec:'Barber',status:'available',cust:'',todayN:0,todayRev:0};
+    });
+  } else {
+    BARBERS=CFG.barbers.map(function(n,i){return {id:'B'+i,name:n,spec:'Barber',status:'available',cust:'',todayN:0,todayRev:0};});
+  }
+  saveLocal();
+}
+function updateClock(){
+  var d=new Date();
+  var t=d.toTimeString().slice(0,5);
+  var dd=d.getDate()<10?'0'+d.getDate():d.getDate();
+  var mo=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()];
+  st('tb-time',dd+' '+mo+' '+t);
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function buildNav(){
+  var role=SESSION.role;
+  var allowed=NAV.filter(function(n){return n.roles.indexOf(role)>=0;});
+  var mobile=allowed.slice(0,5);
+  // Bottom nav
+  ge('bottom-nav').innerHTML=mobile.map(function(n){
+    return '<div class="bn" id="bn-'+n.id+'" onclick="navTo(\''+n.id+'\')">'
+      +'<div class="bn-ico">'+n.icon+'</div>'
+      +'<div class="bn-lbl">'+n.label+'</div>'
+      +(n.badge?'<div class="bn-bdg" id="bnb-'+n.id+'" style="display:none">0</div>':'')
+      +'</div>';
+  }).join('');
+  // Sidebar
+  var sb='<div class="sn-lbl">Menu</div>';
+  sb+=allowed.map(function(n){
+    return '<div class="sn-item" id="sn-'+n.id+'" onclick="navTo(\''+n.id+'\')">'
+      +'<span class="sn-icon">'+n.icon+'</span>'+n.label
+      +(n.badge?'<span class="sn-bdg" id="snb-'+n.id+'" style="display:none">0</span>':'')
+      +'</div>';
+  }).join('');
+  sb+='<div class="sn-bottom"><div class="sync-pill"><div class="sync-dot" id="sync-dot"></div><span id="sync-lbl">Tersinkronisasi</span></div></div>';
+  ge('sidebar').innerHTML=sb;
+  navTo('dashboard');
+}
+function navTo(pg){
+  var role=SESSION.role;
+  var allowed=NAV.filter(function(n){return n.roles.indexOf(role)>=0;}).map(function(n){return n.id;});
+  if(allowed.indexOf(pg)<0){toast('Akses ditolak untuk role Anda','err');return;}
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});
+  var el=ge('pg-'+pg); if(el) el.classList.add('show');
+  document.querySelectorAll('.bn,.sn-item').forEach(function(i){i.classList.remove('on');});
+  var bn=ge('bn-'+pg); if(bn) bn.classList.add('on');
+  var sn=ge('sn-'+pg); if(sn) sn.classList.add('on');
+  ge('umenu').classList.remove('show');
+  if(pg==='laporan') loadReport();
+  if(pg==='dashboard') renderDash();
+  if(pg==='settings') renderSettings();
+}
+function switchPosTab(t,el){
+  document.querySelectorAll('.tpill').forEach(function(p){p.classList.remove('on');});
+  el.classList.add('on');
+  ge('pos-layanan').style.display=t==='layanan'?'':'none';
+  ge('pos-produk').style.display=t==='produk'?'':'none';
+}
+function toggleUmenu(){ ge('umenu').classList.toggle('show'); }
+document.addEventListener('click',function(e){
+  var um=ge('umenu'),tu=ge('tb-user');
+  if(um&&tu&&!um.contains(e.target)&&!tu.contains(e.target)) um.classList.remove('show');
+});
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDash(){
+  var today=ds();
+  var tt=TRANS.filter(function(t){return t.date===today;});
+  var omzet=sumArr(tt,'total');
+  var totalFee=tt.reduce(function(s,t){return s+Math.round((t.total||0)*CFG.comm/100);},0);
+  var bersih=omzet-totalFee;
+  var waiting=QUEUE.filter(function(q){return q.status!=='done';}).length;
+  var serving=QUEUE.filter(function(q){return q.status==='serving';}).length;
+  var avail=BARBERS.filter(function(b){return b.status==='available';}).length;
+  st('kpi-omzet',fmtC(omzet));st('kpi-sub1',tt.length+' transaksi');
+  st('kpi-bersih',fmtC(bersih));st('kpi-sub2','Fee barber: '+fmtCS(totalFee));
+  st('kpi-queue',waiting);st('kpi-sub3',serving+' dilayani');
+  st('kpi-barbers',avail);st('kpi-sub4','dari '+BARBERS.length+' total');
+  ge('dash-barbers').innerHTML=BARBERS.map(function(b){
+    return '<div class="b-row">'
+      +'<div class="b-dot '+(b.status==='available'?'on':'off')+'"></div>'
+      +'<div class="b-av '+(b.status==='busy'?'busy':'')+'">'+b.name[0]+'</div>'
+      +'<div class="b-info"><div class="b-name">'+b.name+'</div>'
+      +'<div class="b-sub">'+(b.status==='busy'&&b.cust?b.cust:'Tersedia')+'</div></div>'
+      +'<div style="text-align:right"><div style="font-family:var(--mono);font-size:13px;color:var(--gold)">'+(b.todayN||0)+'</div>'
+      +'<div style="font-size:10px;color:var(--txt3)">cust</div></div>'
+      +'</div>';
+  }).join('');
+  var sm={};
+  tt.forEach(function(t){(t.items||[]).forEach(function(i){sm[i.name]=(sm[i.name]||0)+(i.qty||1);});});
+  var sorted=Object.entries(sm).sort(function(a,b){return b[1]-a[1];}).slice(0,5);
+  var mx=sorted[0]?sorted[0][1]:1;
+  ge('dash-svcs').innerHTML=sorted.length
+    ?sorted.map(function(e){
+      return '<div class="svc-row">'
+        +'<span style="font-size:13px;flex:1">'+e[0]+'</span>'
+        +'<div class="svc-track"><div class="svc-fill" style="width:'+(e[1]/mx*100)+'%"></div></div>'
+        +'<span style="font-family:var(--mono);font-size:12px;color:var(--txt3);width:22px;text-align:right">'+e[1]+'</span>'
+        +'</div>';
+    }).join('')
+    :'<div class="empty-state" style="padding:18px"><div class="ei">&#9986;</div><p>Belum ada transaksi</p></div>';
+  var hc=new Array(24).fill(0);
+  tt.forEach(function(t){var h=parseInt((t.time||'00:00').slice(0,2));hc[h]++;});
+  var hrs=[];for(var i=8;i<=21;i++)hrs.push(i);
+  var mxH=0;hrs.forEach(function(h){if(hc[h]>mxH)mxH=hc[h];});mxH=mxH||1;
+  var nowH=new Date().getHours();
+  ge('hbars').innerHTML=hrs.map(function(h){
+    return '<div class="hbar'+(h===nowH?' now':'')+'" style="height:'+Math.max(2,Math.round(hc[h]/mxH*56))+'px" title="'+h+':00"></div>';
+  }).join('');
+  ge('hlbls').innerHTML=hrs.map(function(h){return '<div class="hlbl">'+h+'</div>';}).join('');
+}
+
+// ============================================================
+// POS
+// ============================================================
+function renderPOS(){
+  ge('svc-grid').innerHTML=SVCS.map(function(s){
+    return '<div class="ibtn" id="ib-'+s.id+'" onclick="addToCart(\''+s.id+'\',\'svc\')">'
+      +'<div class="ib-ico">'+s.icon+'</div>'
+      +'<div class="ib-name">'+s.name+'</div>'
+      +'<div class="ib-price">'+fmtC(s.price)+'</div>'
+      +'</div>';
+  }).join('');
+  ge('prod-grid').innerHTML=PRODS.map(function(p){
+    return '<div class="ibtn" id="ib-'+p.id+'" onclick="addToCart(\''+p.id+'\',\'prod\')">'
+      +'<div class="ib-ico">'+p.icon+'</div>'
+      +'<div class="ib-name">'+p.name+'</div>'
+      +'<div class="ib-price">'+fmtC(p.price)+'</div>'
+      +'</div>';
+  }).join('');
+  var bs=ge('cf-barber');
+  bs.innerHTML='<option value="">-- Pilih Barber --</option>'
+    +BARBERS.map(function(b){
+      return '<option value="'+b.name+'">'+b.name+(b.status==='busy'?' (Sibuk)':'')+'</option>';
+    }).join('');
+  renderCart();
+}
+function addToCart(id,type){
+  var item=type==='svc'?SVCS.find(function(s){return s.id===id;}):PRODS.find(function(p){return p.id===id;});
+  if(!item) return;
+  var ex=cart.items.find(function(i){return i.id===id;});
+  if(ex){ex.qty++;}else{cart.items.push({id:id,name:item.name,price:item.price,qty:1,type:type});}
+  updBadge(id); renderCart();
+}
+function updBadge(id){
+  var btn=ge('ib-'+id);if(!btn)return;
+  var it=cart.items.find(function(i){return i.id===id;});
+  btn.classList.toggle('sel',!!it);
+  var b=btn.querySelector('.ib-qty');
+  if(it){if(!b){b=document.createElement('div');b.className='ib-qty';btn.appendChild(b);}b.textContent=it.qty;}
+  else if(b){b.remove();}
+}
+function chgQty(id,d){
+  var it=cart.items.find(function(i){return i.id===id;});if(!it)return;
+  it.qty+=d;
+  if(it.qty<=0){
+    cart.items=cart.items.filter(function(i){return i.id!==id;});
+    var btn=ge('ib-'+id);
+    if(btn){btn.classList.remove('sel');var b=btn.querySelector('.ib-qty');if(b)b.remove();}
+  }else updBadge(id);
+  renderCart();
+}
+function renderCart(){
+  var ci=ge('cart-items');
+  if(!cart.items.length){ci.innerHTML='<div class="cart-empty">Pilih layanan untuk mulai</div>';}
+  else{
+    ci.innerHTML=cart.items.map(function(it){
+      return '<div class="ci">'
+        +'<div class="ci-name">'+it.name+'</div>'
+        +'<div class="ci-ctrl">'
+        +'<button class="qbtn" onclick="chgQty(\''+it.id+'\',-1)">-</button>'
+        +'<span class="qnum">'+it.qty+'</span>'
+        +'<button class="qbtn" onclick="chgQty(\''+it.id+'\',1)">+</button>'
+        +'</div>'
+        +'<div class="ci-price">'+fmtC(it.price*it.qty)+'</div>'
+        +'</div>';
+    }).join('');
+  }
+  var sub=cart.items.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var discAmt=cart.discType==='pct'?Math.round(sub*cart.disc/100):cart.disc;
+  var total=Math.max(0,sub-discAmt);
+  st('cf-sub',fmtC(sub));
+  var dr=ge('disc-row');dr.style.display=discAmt?'flex':'none';
+  if(discAmt)st('cf-disc','- '+fmtC(discAmt));
+  st('cf-total',fmtC(total));
+  ge('btn-bayar').disabled=!cart.items.length;
+}
+function setPay(el,m){
+  cart.pay=m;
+  document.querySelectorAll('.popt').forEach(function(p){p.classList.remove('on');});
+  el.classList.add('on');
+}
+function applyVoucher(){
+  var code=gv('voucher').trim().toUpperCase();
+  if(!code)return;
+  if(!isNaN(code)&&+code>0&&+code<=100){cart.disc=+code;cart.discType='pct';toast('Diskon '+code+'% diterapkan','ok');}
+  else if(code==='MAMANG10K'){cart.disc=10000;cart.discType='fixed';toast('Voucher Rp 10.000 aktif','ok');}
+  else if(code==='MEMBER15'){cart.disc=15;cart.discType='pct';toast('Diskon member 15% aktif','ok');}
+  else{toast('Kode tidak valid','err');return;}
+  renderCart();
+}
+function checkout(){
+  if(!cart.items.length)return;
+  var barber=gv('cf-barber');
+  if(!barber){toast('Pilih barber dulu','err');return;}
+  var custName=gv('cf-cust').trim()||'Pelanggan';
+  var custPhone=gv('cf-phone').trim();
+  var sub=cart.items.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var discAmt=cart.discType==='pct'?Math.round(sub*cart.disc/100):cart.disc;
+  var total=Math.max(0,sub-discAmt);
+  var feeBarber=Math.round(total*CFG.comm/100);
+  var bersih=total-feeBarber;
+  var now=new Date();
+  var t={
+    id:'T'+Date.now(),date:ds(),time:now.toTimeString().slice(0,5),
+    custName:custName,custPhone:custPhone,barber:barber,operator:SESSION.user,
+    items:JSON.parse(JSON.stringify(cart.items)),
+    sub:sub,disc:discAmt,total:total,feeBarber:feeBarber,bersih:bersih,pay:cart.pay
+  };
+  TRANS.push(t);
+  var b=BARBERS.find(function(x){return x.name===barber;});
+  if(b){b.todayN=(b.todayN||0)+1;b.todayRev=(b.todayRev||0)+total;}
+  if(custName!=='Pelanggan')upsertCust(custName,custPhone,t);
+  saveLocal();syncTrans(t);lastReceipt=t;
+  showStruk(t);renderDash();updateQBadge();
+  toast('Transaksi berhasil: '+fmtC(total),'ok');
+}
+function upsertCust(name,phone,t){
+  var c=CUSTS.find(function(x){return x.name===name||(phone&&x.phone===phone);});
+  if(!c){c={id:'C'+Date.now(),name:name,phone:phone,visits:0,spend:0,last:'',favBarber:'',favSvc:'',notes:''};CUSTS.push(c);}
+  c.visits=(c.visits||0)+1;c.spend=(c.spend||0)+t.total;c.last=t.date;
+  if(t.barber)c.favBarber=t.barber;if(t.items&&t.items[0])c.favSvc=t.items[0].name;
+}
+function showStruk(t){
+  var items=t.items.map(function(i){
+    return '<div class="struk-row"><span>'+i.name+' x'+i.qty+'</span><span>'+fmtC(i.price*i.qty)+'</span></div>';
+  }).join('');
+  ge('struk-content').innerHTML=
+    '<div class="struk-hd"><h2>'+CFG.name+'</h2>'
+    +'<div style="font-size:11px;color:var(--txt3)">'+CFG.addr+'</div>'
+    +'<div style="font-size:11px;color:var(--txt3)">WA: '+CFG.phone+'</div>'
+    +'<div style="font-size:11px;margin-top:5px">'+t.id+' | '+t.date+' '+t.time+'</div></div>'
+    +'<div style="margin-bottom:9px">'+items+'</div>'
+    +(t.disc?'<div class="struk-row" style="color:var(--green)"><span>Diskon</span><span>- '+fmtC(t.disc)+'</span></div>':'')
+    +'<div class="struk-total"><span>TOTAL</span><span>'+fmtC(t.total)+'</span></div>'
+    +'<div class="struk-row" style="margin-top:6px"><span>Metode</span><span>'+t.pay.toUpperCase()+'</span></div>'
+    +'<div class="struk-row"><span>Barber</span><span>'+t.barber+'</span></div>'
+    +(t.custName&&t.custName!=='Pelanggan'?'<div class="struk-row"><span>Pelanggan</span><span>'+t.custName+'</span></div>':'')
+    +'<div class="struk-ft">--- '+CFG.tagline+' ---<br>Terima kasih telah berkunjung!</div>';
+  openModal('m-struk');
+}
+function printStruk(){
+  var c=ge('struk-content').innerHTML;
+  var w=window.open('','_blank');
+  w.document.write('<html><head><title>Struk</title><style>*{margin:0;padding:0;}body{font-family:monospace;font-size:12px;max-width:280px;margin:10px auto;}.struk-hd{text-align:center;border-bottom:1px dashed #ccc;padding-bottom:9px;margin-bottom:9px;}h2{font-size:17px;font-weight:bold;}.struk-row{display:flex;justify-content:space-between;margin:2px 0;}.struk-total{display:flex;justify-content:space-between;font-weight:bold;font-size:13px;border-top:1px dashed #ccc;padding-top:5px;margin-top:5px;}.struk-ft{text-align:center;margin-top:9px;font-size:10px;color:#888;}</style></head><body>'+c+'</body></html>');
+  w.document.close();w.print();
+}
+function waStruk(){
+  if(!lastReceipt)return;
+  var t=lastReceipt;
+  var items=t.items.map(function(i){return '* '+i.name+' x'+i.qty+' = '+fmtC(i.price*i.qty);}).join('\n');
+  var msg=CFG.name.toUpperCase()+'\n'+t.date+' '+t.time+'\n\n'+items+'\n\nTotal: '+fmtC(t.total)+'\nBarber: '+t.barber+'\n\n'+CFG.tagline;
+  var ph=t.custPhone?t.custPhone.replace(/\D/g,'').replace(/^0/,'62'):'';
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
+}
+function clearCart(){
+  cart={items:[],pay:'cash',disc:0,discType:'fixed'};
+  sv('cf-cust','');sv('cf-phone','');
+  ge('cf-barber').value='';sv('voucher','');
+  document.querySelectorAll('.ibtn').forEach(function(b){b.classList.remove('sel');var q=b.querySelector('.ib-qty');if(q)q.remove();});
+  document.querySelectorAll('.popt').forEach(function(p){p.classList.remove('on');});
+  var first=document.querySelector('.popt');if(first)first.classList.add('on');
+  renderCart();
+}
+
+// ============================================================
+// ANTRIAN
+// ============================================================
+function renderQueue(){
+  ge('qb-grid').innerHTML=BARBERS.map(function(b){
+    return '<div class="qb-card '+(b.status||'available')+'">'
+      +'<div class="qb-av '+(b.status||'available')+'">'+b.name[0]+'</div>'
+      +'<div class="qb-name">'+b.name+'</div>'
+      +'<div class="qb-sts '+(b.status||'available')+'">'+
+        (b.status==='busy'?'Sibuk':'Tersedia')+'</div>'
+      +'<div class="qb-cust">'+(b.status==='busy'&&b.cust?b.cust:'---')+'</div>'
+      +'</div>';
+  }).join('');
+  ge('qa-svc').innerHTML='<option value="">Pilih layanan</option>'+SVCS.map(function(s){return '<option>'+s.name+'</option>';}).join('');
+  ge('qa-barber').innerHTML='<option value="">Barber manapun</option>'+BARBERS.map(function(b){return '<option>'+b.name+'</option>';}).join('');
+  renderQueueTable();
+}
+function addQueue(){
+  var name=ge('qa-name').value.trim();
+  if(!name){toast('Masukkan nama pelanggan','err');return;}
+  var svc=ge('qa-svc').value||'Potong Rambut';
+  var barber=ge('qa-barber').value||'Any';
+  var svcObj=SVCS.find(function(s){return s.name===svc;});
+  var est=QUEUE.filter(function(q){return q.status!=='done';}).length*(svcObj?svcObj.dur:30);
+  var entry={id:'Q'+Date.now(),number:qCounter++,custName:name,service:svc,barber:barber,
+    time:new Date().toTimeString().slice(0,5),status:'waiting',est:est};
+  QUEUE.push(entry);saveLocal();
+  ge('qa-name').value='';
+  renderQueueTable();updateQBadge();renderDash();
+  toast('#'+entry.number+' '+name+' masuk antrian','ok');
+}
+function renderQueueTable(){
+  var active=QUEUE.filter(function(q){return q.status!=='done';});
+  var done=QUEUE.filter(function(q){return q.status==='done';}).slice(-3);
+  var rows=active.concat(done);
+  var tb=ge('queue-body');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--txt3)">Antrian kosong</td></tr>';return;}
+  tb.innerHTML=rows.map(function(q){
+    return '<tr>'
+      +'<td><span class="qnum">#'+q.number+'</span></td>'
+      +'<td>'+q.custName+'</td>'
+      +'<td style="white-space:nowrap">'+q.service+'</td>'
+      +'<td>'+(q.barber==='Any'?'<span style="color:var(--txt3)">Any</span>':q.barber)+'</td>'
+      +'<td style="font-family:var(--mono);font-size:11px">'+q.time+'</td>'
+      +'<td style="font-family:var(--mono);font-size:11px;color:var(--txt3)">'+(q.status==='waiting'?q.est+'m':'--')+'</td>'
+      +'<td><span class="sp '+(q.status==='waiting'?'sp-wait':q.status==='serving'?'sp-serve':'sp-done')+'">'
+        +(q.status==='waiting'?'Menunggu':q.status==='serving'?'Dilayani':'Selesai')+'</span></td>'
+      +'<td><div class="act-wrap">'
+        +(q.status==='waiting'?'<button class="abt abt-g" onclick="nextQ(\''+q.id+'\')">Layani</button>':'')
+        +(q.status==='serving'?'<button class="abt abt-g" onclick="nextQ(\''+q.id+'\')">Selesai</button>':'')
+        +(q.status==='done'?'<span style="font-size:11px;color:var(--txt3)">Done</span>':'')
+        +'</div></td></tr>';
+  }).join('');
+}
+function nextQ(id){
+  var q=QUEUE.find(function(x){return x.id===id;});if(!q)return;
+  if(q.status==='waiting'){
+    q.status='serving';
+    var bName=q.barber!=='Any'?q.barber:null;
+    if(!bName){var av=BARBERS.find(function(b){return b.status==='available';});if(av)bName=av.name;}
+    if(bName){q.barber=bName;var b=BARBERS.find(function(x){return x.name===bName;});if(b){b.status='busy';b.cust=q.custName;}}
+    toast(q.custName+' dilayani oleh '+q.barber,'ok');
+  }else if(q.status==='serving'){
+    q.status='done';
+    var b=BARBERS.find(function(x){return x.name===q.barber;});
+    if(b){b.status='available';b.cust='';}
+    toast('Antrian #'+q.number+' selesai','ok');
+  }
+  saveLocal();renderQueue();renderDash();updateQBadge();
+}
+function updateQBadge(){
+  var n=QUEUE.filter(function(q){return q.status!=='done';}).length;
+  ['bnb-antrian','snb-antrian'].forEach(function(id){
+    var el=ge(id);if(el){el.textContent=n;el.style.display=n?'':'none';}
+  });
+}
+
+// ============================================================
+// PELANGGAN
+// ============================================================
+function renderCusts(list){
+  var data=list||CUSTS;
+  var g=ge('cust-grid');
+  if(!data.length){g.innerHTML='<div class="empty-state"><div class="ei">P</div><p>Belum ada pelanggan</p></div>';return;}
+  g.innerHTML=data.map(function(c){
+    return '<div class="cust-card" data-cid="'+c.id+'" onclick="showCustDetail(this.dataset.cid)">'
+      +'<div class="cc-head"><div class="cc-av">'+((c.name||'?')[0].toUpperCase())+'</div>'
+      +'<div><div class="cc-name">'+c.name+'</div><div class="cc-phone">'+(c.phone||'---')+'</div></div></div>'
+      +'<div class="cc-stats">'
+      +'<div class="cc-stat"><div class="v">'+(c.visits||0)+'</div><div class="l">Kunjungan</div></div>'
+      +'<div class="cc-stat"><div class="v">'+fmtCS(c.spend||0)+'</div><div class="l">Total Spend</div></div>'
+      +'</div>'
+      +'<div class="cc-tags">'
+      +(c.favBarber?'<span class="cc-tag">'+c.favBarber+'</span>':'')
+      +(c.favSvc?'<span class="cc-tag">'+c.favSvc+'</span>':'')
+      +(c.last?'<span class="cc-tag">'+c.last+'</span>':'')
+      +'</div></div>';
+  }).join('');
+}
+function filterCust(){
+  var q=(gv('cust-search')||'').toLowerCase();
+  renderCusts(q?CUSTS.filter(function(c){return (c.name||'').toLowerCase().indexOf(q)>=0||(c.phone||'').indexOf(q)>=0;}):CUSTS);
+}
+function showCustDetail(id){
+  var c=CUSTS.find(function(x){return x.id===id;});if(!c)return;
+  var hist=TRANS.filter(function(t){return t.custName===c.name;}).slice(-5).reverse();
+  ge('custdetail-bd').innerHTML=
+    '<div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">'
+    +'<div class="cc-av" style="width:48px;height:48px;font-size:19px">'+((c.name||'?')[0].toUpperCase())+'</div>'
+    +'<div><div style="font-size:16px;font-weight:700">'+c.name+'</div>'
+    +'<div style="color:var(--txt3);font-size:12px;font-family:var(--mono)">'+(c.phone||'Tidak ada nomor')+'</div></div></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px">'
+    +'<div class="cc-stat"><div class="v">'+(c.visits||0)+'</div><div class="l">Kunjungan</div></div>'
+    +'<div class="cc-stat"><div class="v">'+fmtC(c.spend||0)+'</div><div class="l">Total Spend</div></div>'
+    +'<div class="cc-stat"><div class="v">'+(c.last||'---')+'</div><div class="l">Terakhir</div></div>'
+    +'</div>'
+    +'<div style="background:var(--bg3);border-radius:7px;padding:11px;font-size:13px;line-height:1.9;margin-bottom:13px">'
+    +'Barber favorit: <strong style="color:var(--gold)">'+(c.favBarber||'---')+'</strong><br>'
+    +'Layanan favorit: <strong style="color:var(--gold)">'+(c.favSvc||'---')+'</strong>'
+    +(c.notes?'<br>Catatan: '+c.notes:'')+'</div>'
+    +'<div style="font-size:10px;color:var(--txt3);letter-spacing:2px;margin-bottom:9px">RIWAYAT TERAKHIR</div>'
+    +(hist.length?hist.map(function(t){
+      return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br);font-size:13px">'
+        +'<span style="font-family:var(--mono);font-size:11px;color:var(--txt3)">'+t.date+' '+t.time+'</span>'
+        +'<span>'+(t.items||[]).map(function(i){return i.name;}).join(', ')+'</span>'
+        +'<span style="color:var(--gold);font-family:var(--mono)">'+fmtC(t.total)+'</span></div>';
+    }).join(''):'<p style="color:var(--txt3);font-size:13px">Belum ada riwayat</p>');
+  openModal('m-custdetail');
+}
+function saveCust(){
+  var name=ge('ac-name').value.trim();if(!name){toast('Nama wajib diisi','err');return;}
+  var c={id:'C'+Date.now(),name:name,phone:ge('ac-phone').value.trim(),notes:ge('ac-note').value.trim(),visits:0,spend:0,last:'',favBarber:'',favSvc:''};
+  CUSTS.push(c);saveLocal();syncCust(c);closeModal('m-addcust');renderCusts();
+  toast('Pelanggan ditambahkan','ok');
+}
+
+// ============================================================
+// BARBER
+// ============================================================
+function renderBarbers(){
+  var g=ge('barber-grid');
+  g.innerHTML=BARBERS.map(function(b){
+    var comm=Math.round((b.todayRev||0)*CFG.comm/100);
+    var totalCust=TRANS.filter(function(t){return t.barber===b.name;}).length;
+    var totalRev=sumArr(TRANS.filter(function(t){return t.barber===b.name;}),'total');
+    return '<div class="bc">'
+      +'<div class="bc-top"><div class="bc-av">'+b.name[0]+'</div>'
+      +'<div class="bc-name">'+b.name+'</div>'
+      +'<div class="bc-spec">'+(b.spec||'Barber')+'</div></div>'
+      +'<div class="bc-stats">'
+      +'<div class="bc-stat"><div class="v">'+(b.todayN||0)+'</div><div class="l">Cust. Hari Ini</div></div>'
+      +'<div class="bc-stat"><div class="v">'+fmtCS(b.todayRev||0)+'</div><div class="l">Omzet Hari Ini</div></div>'
+      +'<div class="bc-stat"><div class="v">'+totalCust+'</div><div class="l">Total Customer</div></div>'
+      +'<div class="bc-stat"><div class="v">'+(b.status==='available'?'Siap':'Sibuk')+'</div><div class="l">Status</div></div>'
+      +'</div>'
+      +'<div class="bc-comm"><div class="bc-comm-box">'
+      +'<div><div class="bc-comm-lbl">Komisi Hari Ini ('+CFG.comm+'%)</div>'
+      +'<div style="font-size:10px;color:var(--txt3)">All-time: '+fmtCS(Math.round(totalRev*CFG.comm/100))+'</div></div>'
+      +'<div class="bc-comm-val">'+fmtC(comm)+'</div>'
+      +'</div></div></div>';
+  }).join('');
+}
+function saveBarber(){
+  var name=ge('ab-name').value.trim();if(!name){toast('Nama wajib diisi','err');return;}
+  var b={id:'B'+Date.now(),name:name,spec:ge('ab-spec').value.trim()||'Barber',status:'available',cust:'',todayN:0,todayRev:0};
+  BARBERS.push(b);CFG.barbers.push(name);saveLocal();saveCFG();
+  closeModal('m-addbarber');renderBarbers();renderPOS();renderQueue();
+  toast('Barber '+name+' ditambahkan','ok');
+}
+
+// ============================================================
+// LAPORAN KEUANGAN
+// ============================================================
+function loadReport(){
+  var period=gv('rep-period')||'today';
+  var fromEl=ge('rep-from'),toEl=ge('rep-to');
+  if(fromEl)fromEl.style.display=period==='custom'?'':'none';
+  if(toEl)toEl.style.display=period==='custom'?'':'none';
+  var today=ds();var data=[];
+  if(period==='today'){data=TRANS.filter(function(t){return t.date===today;});}
+  else if(period==='week'){var d=new Date();d.setDate(d.getDate()-6);var s=ds(d);data=TRANS.filter(function(t){return t.date>=s;});}
+  else if(period==='month'){var m=today.slice(0,7);data=TRANS.filter(function(t){return (t.date||'').slice(0,7)===m;});}
+  else if(period==='custom'){
+    var f=fromEl?fromEl.value:'',to=toEl?toEl.value:'';
+    data=f&&to?TRANS.filter(function(t){return t.date>=f&&t.date<=to;}):TRANS;
+  }
+  var omzet=sumArr(data,'total');
+  var totalDisc=sumArr(data,'disc');
+  var grossBefore=omzet+totalDisc;
+  var totalFee=data.reduce(function(s,t){return s+Math.round((t.total||0)*CFG.comm/100);},0);
+  var netProfit=omzet-totalFee;
+  var cashTotal=sumArr(data.filter(function(t){return t.pay==='cash';}),'total');
+  var nonCash=omzet-cashTotal;
+  st('fin-omzet',fmtC(omzet));
+  st('fin-sub',data.length+' transaksi');
+  st('fin-comm',fmtC(totalFee));
+  st('fin-net',fmtC(netProfit));
+  st('fin-cash',fmtC(cashTotal));
+  st('fin-noncash',fmtC(nonCash));
+  st('fl-gross',fmtC(grossBefore));
+  st('fl-disc','- '+fmtC(totalDisc));
+  st('fl-net-disc',fmtC(omzet));
+  st('fl-comm-pct',CFG.comm);
+  st('fl-comm','- '+fmtC(totalFee));
+  st('fl-profit',fmtC(netProfit));
+  st('comm-pct-hd',CFG.comm);
+  // Barber komisi
+  var bStats={};
+  data.forEach(function(t){
+    if(!t.barber)return;
+    if(!bStats[t.barber])bStats[t.barber]={n:0,rev:0,svcs:{}};
+    bStats[t.barber].n++;bStats[t.barber].rev+=(t.total||0);
+    (t.items||[]).forEach(function(i){bStats[t.barber].svcs[i.name]=(bStats[t.barber].svcs[i.name]||0)+1;});
+  });
+  var bRows=Object.entries(bStats).sort(function(a,b){return b[1].rev-a[1].rev;});
+  ge('barber-comm-tbl').innerHTML=bRows.length
+    ?bRows.map(function(e){
+      var name=e[0],s=e[1];
+      var svcEntries=Object.entries(s.svcs).sort(function(a,b){return b[1]-a[1];});
+      var top=svcEntries.length?svcEntries[0][0]:'---';
+      var comm=Math.round(s.rev*CFG.comm/100);
+      return '<tr>'
+        +'<td>'+name+'</td>'
+        +'<td style="font-family:var(--mono)">'+s.n+'</td>'
+        +'<td style="font-family:var(--mono);color:var(--gold)">'+fmtC(s.rev)+'</td>'
+        +'<td style="font-family:var(--mono);color:var(--amber)">'+fmtC(comm)+'</td>'
+        +'<td style="font-size:12px;color:var(--txt2)">'+top+'</td></tr>';
+    }).join('')
+    :'<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--txt3)">Tidak ada data</td></tr>';
+  // Metode bayar
+  var pm={cash:0,qris:0,transfer:0};
+  data.forEach(function(t){pm[t.pay]=(pm[t.pay]||0)+(t.total||0);});
+  ge('pay-summary').innerHTML=
+    '<div class="ff-row"><span class="lbl">Cash</span><span class="val val-gold">'+fmtC(pm.cash)+'</span></div>'
+    +'<div class="ff-row"><span class="lbl">QRIS</span><span class="val val-gold">'+fmtC(pm.qris)+'</span></div>'
+    +'<div class="ff-row"><span class="lbl">Transfer</span><span class="val val-gold">'+fmtC(pm.transfer)+'</span></div>'
+    +'<div class="ff-row total"><span class="lbl" style="font-weight:700;color:var(--txt)">Total</span><span class="val val-gold">'+fmtC(omzet)+'</span></div>';
+  // Transaksi
+  ge('rep-trans-tbl').innerHTML=data.slice().reverse().slice(0,50).map(function(t){
+    var fee=t.feeBarber||Math.round((t.total||0)*CFG.comm/100);
+    var bersih=t.bersih!=null?t.bersih:(t.total-fee);
+    return '<tr>'
+      +'<td style="font-family:var(--mono);font-size:11px;white-space:nowrap">'+t.date+' '+t.time+'</td>'
+      +'<td>'+(t.custName||'---')+'</td>'
+      +'<td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">'+((t.items||[]).map(function(i){return i.name;}).join(', '))+'</td>'
+      +'<td>'+(t.barber||'---')+'</td>'
+      +'<td style="font-size:11px;text-transform:uppercase;color:var(--txt3)">'+(t.pay||'cash')+'</td>'
+      +'<td style="font-family:var(--mono);color:var(--gold)">'+fmtC(t.total||0)+'</td>'
+      +'<td style="font-family:var(--mono);color:var(--amber)">'+fmtC(fee)+'</td>'
+      +'<td style="font-family:var(--mono);color:var(--green)">'+fmtC(bersih)+'</td></tr>';
+  }).join('')
+    ||'<tr><td colspan="8" style="text-align:center;padding:26px;color:var(--txt3)">Tidak ada transaksi</td></tr>';
+}
+function exportCSV(){
+  var rows=[['ID','Tanggal','Waktu','Pelanggan','HP','Barber','Operator','Layanan','Subtotal','Diskon','Total','Fee Barber','Pendapatan Bersih','Metode']];
+  TRANS.forEach(function(t){
+    var fee=t.feeBarber||Math.round((t.total||0)*CFG.comm/100);
+    rows.push([t.id,t.date,t.time,t.custName,t.custPhone,t.barber,t.operator,
+      (t.items||[]).map(function(i){return i.name;}).join('; '),t.sub,t.disc,t.total,fee,t.bersih||t.total-fee,t.pay]);
+  });
+  var csv=rows.map(function(r){return r.join(',');}).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='laporan_'+CFG.name.replace(/\s/g,'_')+'_'+ds()+'.csv';
+  a.click();toast('Laporan diexport','ok');
+}
+
+// ============================================================
+// STOK
+// ============================================================
+function renderStok(){
+  ge('stok-grid').innerHTML=PRODS.map(function(p){
+    var low=p.stock<=p.min;
+    return '<div class="sk-card'+(low?' low':'')+'">'
+      +'<div class="sk-icon">'+p.icon+'</div>'
+      +'<div class="sk-name">'+p.name+'</div>'
+      +'<div class="sk-cat">'+p.cat+'</div>'
+      +'<div class="sk-num">'+p.stock+'</div>'
+      +'<div class="sk-min">Min: '+p.min+(low?'<span class="sk-alert">Menipis</span>':'')+'</div>'
+      +'<div class="sk-btns">'
+      +'<div class="sk-btn" onclick="adjStock(\''+p.id+'\',1)">+ Masuk</div>'
+      +'<div class="sk-btn" onclick="adjStock(\''+p.id+'\',-1)">- Keluar</div>'
+      +'</div></div>';
+  }).join('');
+  var hb=ge('stok-hist');
+  hb.innerHTML=STOK_HIST.slice(-10).reverse().map(function(h){
+    return '<tr>'
+      +'<td style="font-family:var(--mono);font-size:11px;color:var(--txt3)">'+h.date+'</td>'
+      +'<td>'+h.prod+'</td>'
+      +'<td style="color:'+(h.type==='in'?'var(--green)':'var(--red)')+'">'+
+        (h.type==='in'?'Masuk':'Keluar')+'</td>'
+      +'<td style="font-family:var(--mono)">'+h.qty+'</td>'
+      +'<td style="font-family:var(--mono);color:var(--txt3)">'+h.sisa+'</td></tr>';
+  }).join('')||'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--txt3)">Belum ada riwayat</td></tr>';
+}
+function adjStock(id,delta){
+  var qty=parseInt(window.prompt('Jumlah '+(delta>0?'masuk':'keluar')+' (unit):')||'0');
+  if(!qty||qty<=0)return;
+  var p=PRODS.find(function(x){return x.id===id;});if(!p)return;
+  p.stock=Math.max(0,p.stock+(delta>0?qty:-qty));
+  STOK_HIST.push({date:ds(),prod:p.name,type:delta>0?'in':'out',qty:qty,sisa:p.stock});
+  saveLocal();renderStok();
+  if(p.stock<=p.min)toast('Stok '+p.name+' menipis: '+p.stock,'err');
+  else toast('Stok '+p.name+' -> '+p.stock+' unit','ok');
+}
+function saveProd(){
+  var name=ge('ap-name').value.trim();if(!name){toast('Nama wajib diisi','err');return;}
+  var p={id:'P'+Date.now(),name:name,cat:ge('ap-cat').value,icon:ge('ap-icon').value||'P',
+    price:+(ge('ap-price').value)||0,stock:+(ge('ap-stock').value)||0,min:+(ge('ap-min').value)||5};
+  PRODS.push(p);saveLocal();closeModal('m-addprod');renderStok();renderPOS();
+  toast('Produk ditambahkan','ok');
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function renderSettings(){
+  var fields={'set-name':CFG.name,'set-phone':CFG.phone,'set-comm':CFG.comm,
+    'set-city':CFG.city||'','set-url':CFG.url||'',
+    'set-opuser':CFG.accounts.operator.user,'set-oppass':CFG.accounts.operator.pass,
+    'set-aduser':CFG.accounts.admin.user,'set-adpass':CFG.accounts.admin.pass};
+  Object.keys(fields).forEach(function(k){var el=ge(k);if(el)el.value=fields[k];});
+  var sl=ge('svc-list-set');
+  sl.innerHTML=SVCS.map(function(s,i){
+    return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--br)">'
+      +'<span style="font-family:var(--mono);font-size:12px;background:var(--bg3);padding:2px 6px;border-radius:4px">'+s.icon+'</span>'
+      +'<span style="flex:1;font-size:13px">'+s.name+'</span>'
+      +'<span style="font-family:var(--mono);font-size:12px;color:var(--gold)">'+fmtC(s.price)+'</span>'
+      +'<button onclick="delSvc('+i+')" style="background:none;border:none;color:var(--red);font-size:17px;cursor:pointer;padding:0 3px">x</button>'
+      +'</div>';
+  }).join('');
+}
+function saveSettings(){
+  CFG.name=ge('set-name').value||CFG.name;
+  CFG.phone=ge('set-phone').value||CFG.phone;
+  CFG.comm=parseInt(ge('set-comm').value)||40;
+  CFG.city=ge('set-city').value||CFG.city;
+  CFG.url=ge('set-url').value||CFG.url;
+  saveCFG();st('tb-name',CFG.name.split(' ')[0]);
+  toast('Pengaturan disimpan','ok');
+}
+function saveAccounts(){
+  var ou=ge('set-opuser').value,op=ge('set-oppass').value,au=ge('set-aduser').value,ap=ge('set-adpass').value;
+  if(!ou||!op||!au||!ap){toast('Semua field wajib diisi','err');return;}
+  CFG.accounts={operator:{user:ou,pass:op},admin:{user:au,pass:ap}};
+  saveCFG();toast('Akun diperbarui','ok');
+}
+function saveSvc(){
+  var name=ge('asv-name').value.trim();if(!name){toast('Nama wajib diisi','err');return;}
+  SVCS.push({id:'SV'+Date.now(),name:name,icon:ge('asv-icon').value||'S',
+    price:+(ge('asv-price').value)||0,dur:+(ge('asv-dur').value)||30});
+  saveCFG();closeModal('m-addsvc');renderSettings();renderPOS();toast('Layanan ditambahkan','ok');
+}
+function delSvc(i){if(!confirm('Hapus layanan ini?'))return;SVCS.splice(i,1);saveCFG();renderSettings();renderPOS();}
+function resetAll(){if(!confirm('Hapus semua data dan mulai ulang?'))return;localStorage.clear();location.reload();}
+function exportJSON(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({CFG:CFG,SVCS:SVCS,PRODS:PRODS,BARBERS:BARBERS,TRANS:TRANS,CUSTS:CUSTS,QUEUE:QUEUE,STOK_HIST:STOK_HIST},null,2)],{type:'application/json'}));
+  a.download='backup_'+CFG.name.replace(/\s/g,'_')+'_'+ds()+'.json';
+  a.click();toast('Backup selesai','ok');
+}
+function testConn2(){
+  var url=ge('set-url').value||CFG.url;
+  fetch(url+'?action=ping').then(function(r){return r.json();}).then(function(d){
+    toast(d.status==='ok'?'Terhubung: '+d.message:'Gagal: '+d.message,d.status==='ok'?'ok':'err');
+  }).catch(function(){toast('Tidak dapat terhubung','err');});
+}
+
+// ============================================================
+// GAS SCRIPT
+// ============================================================
+var GAS = [
+"// MamangRaja Barber - Google Apps Script Database",
+"// DEPLOY: script.google.com -> New Project -> Paste -> Ctrl+S",
+"// -> Deploy -> New Deployment -> Web App",
+"// -> Execute as: Me -> Who has access: Anyone",
+"// -> Deploy -> Authorize -> Allow -> Copy URL",
+"",
+"function doGet(e) { return respond(run(e.parameter.action, e.parameter)); }",
+"function doPost(e) {",
+"  var d = {};",
+"  try { d = JSON.parse(e.postData.contents); } catch(x) { d = e.parameter; }",
+"  return respond(run(d.action, d));",
+"}",
+"function respond(r) {",
+"  var o = ContentService.createTextOutput(JSON.stringify(r));",
+"  o.setMimeType(ContentService.MimeType.JSON);",
+"  return o;",
+"}",
+"function run(action, data) {",
+"  try {",
+"    if (!action) return err('No action');",
+"    if (action === 'ping') return ok('MamangRaja Barber - Connected!');",
+"    if (action === 'saveTransaction') return save('Transactions', data,",
+"      ['id','date','time','custName','custPhone','barber','operator','items','sub','disc','total','feeBarber','bersih','pay']);",
+"    if (action === 'getTransactions') return get('Transactions');",
+"    if (action === 'saveCustomer') return save('Customers', data,",
+"      ['id','name','phone','visits','spend','last','favBarber','favSvc','notes']);",
+"    if (action === 'getCustomers') return get('Customers');",
+"    if (action === 'saveQueue') return save('Queue', data, ['id','number','custName','service','barber','time','status']);",
+"    if (action === 'updateQueue') return update('Queue', data);",
+"    if (action === 'getQueue') return get('Queue');",
+"    if (action === 'saveBarber') return save('Barbers', data, ['id','name','spec','status']);",
+"    if (action === 'getBarbers') return get('Barbers');",
+"    if (action === 'saveStock') return save('Stock', data, ['date','prod','type','qty','sisa']);",
+"    if (action === 'getStock') return get('Stock');",
+"    return err('Unknown: ' + action);",
+"  } catch(e) { return err(e.toString()); }",
+"}",
+"function sheet(name, headers) {",
+"  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+"  var s = ss.getSheetByName(name);",
+"  if (!s) {",
+"    s = ss.insertSheet(name);",
+"    s.appendRow(headers);",
+"    s.setFrozenRows(1);",
+"    s.getRange(1,1,1,headers.length).setBackground('#1a1a2e').setFontColor('#d4a843').setFontWeight('bold');",
+"  }",
+"  return s;",
+"}",
+"function save(name, data, headers) {",
+"  var s = sheet(name, headers);",
+"  if (data.id) {",
+"    var v = s.getDataRange().getValues();",
+"    var ic = v[0].indexOf('id');",
+"    if (ic >= 0) {",
+"      for (var i = 1; i < v.length; i++) {",
+"        if (String(v[i][ic]) === String(data.id)) return ok('Exists');",
+"      }",
+"    }",
+"  }",
+"  var row = headers.map(function(h) {",
+"    var val = data[h];",
+"    if (val === undefined || val === null) return '';",
+"    if (typeof val === 'object') return JSON.stringify(val);",
+"    return String(val);",
+"  });",
+"  s.appendRow(row);",
+"  return ok('Saved');",
+"}",
+"function get(name) {",
+"  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+"  var s = ss.getSheetByName(name);",
+"  if (!s) return { status: 'ok', data: [] };",
+"  var v = s.getDataRange().getValues();",
+"  if (v.length < 2) return { status: 'ok', data: [] };",
+"  var h = v[0];",
+"  var rows = v.slice(1).map(function(row) {",
+"    var obj = {};",
+"    h.forEach(function(k, i) { obj[k] = row[i]; });",
+"    return obj;",
+"  });",
+"  return { status: 'ok', data: rows };",
+"}",
+"function update(name, data) {",
+"  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+"  var s = ss.getSheetByName(name);",
+"  if (!s) return err('Sheet not found');",
+"  var v = s.getDataRange().getValues();",
+"  var h = v[0];",
+"  var ic = h.indexOf('id');",
+"  if (ic < 0) return err('No id col');",
+"  for (var i = 1; i < v.length; i++) {",
+"    if (String(v[i][ic]) === String(data.id)) {",
+"      h.forEach(function(k, j) {",
+"        if (data[k] !== undefined) s.getRange(i+1, j+1).setValue(data[k]);",
+"      });",
+"      return ok('Updated');",
+"    }",
+"  }",
+"  return err('Not found');",
+"}",
+"function ok(msg) { return { status: 'ok', message: msg }; }",
+"function err(msg) { return { status: 'error', message: msg }; }",
+"function test() { Logger.log(JSON.stringify(run('ping', {}))); }"
+].join("\n");
+
+function showScript(){ge('script-ta').value=GAS;openModal('m-script');}
+function copyScript(){
+  var ta=ge('script-ta');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(ta.value).then(function(){toast('Script dicopy! Paste ke Apps Script.','ok');});
+  } else {ta.select();document.execCommand('copy');toast('Script dicopy!','ok');}
+}
+function dlScript(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([GAS],{type:'text/plain'}));
+  a.download='MamangRaja_Barber_Database.gs';a.click();toast('Script didownload','ok');
+}
+
+// ============================================================
+// SYNC GOOGLE SHEET
+// ============================================================
+function syncAll(){
+  if(!CFG.url)return;
+  var sb=ge('tb-sync');sb.classList.add('spin');
+  fetch(CFG.url+'?action=ping').then(function(r){return r.json();}).then(function(d){
+    if(d.status==='ok'){setSyncState('ok');fetchRemote();}else setSyncState('err');
+    sb.classList.remove('spin');
+  }).catch(function(){setSyncState('err');sb.classList.remove('spin');});
+}
+function fetchRemote(){
+  fetch(CFG.url+'?action=getTransactions').then(function(r){return r.json();}).then(function(d){
+    if(d.status==='ok'&&d.data&&d.data.length){
+      d.data.forEach(function(row){if(!TRANS.find(function(t){return t.id===row.id;}))TRANS.push(row);});
+    }
+    return fetch(CFG.url+'?action=getCustomers');
+  }).then(function(r){return r.json();}).then(function(d){
+    if(d.status==='ok'&&d.data&&d.data.length){
+      d.data.forEach(function(row){if(!CUSTS.find(function(c){return c.id===row.id;}))CUSTS.push(row);});
+    }
+    saveLocal();renderDash();renderCusts();loadReport();
+  }).catch(function(){});
+}
+function syncTrans(t){
+  if(!CFG.url)return;
+  var body=JSON.parse(JSON.stringify(t));
+  body.action='saveTransaction';body.items=JSON.stringify(t.items);
+  fetch(CFG.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
+}
+function syncCust(c){
+  if(!CFG.url)return;
+  var body=JSON.parse(JSON.stringify(c));body.action='saveCustomer';
+  fetch(CFG.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
+}
+function setSyncState(state){
+  var dot=ge('sync-dot'),lbl=ge('sync-lbl');
+  if(dot)dot.className='sync-dot'+(state==='err'?' err':'');
+  if(lbl)lbl.textContent=state==='ok'?'Tersinkronisasi':'Gagal sync';
+}
+
+// ============================================================
+// STORAGE
+// ============================================================
+function saveCFG(){localStorage.setItem('bos_cfg',JSON.stringify(CFG));localStorage.setItem('bos_svcs',JSON.stringify(SVCS));}
+function saveLocal(){
+  localStorage.setItem('bos_trans',JSON.stringify(TRANS));
+  localStorage.setItem('bos_custs',JSON.stringify(CUSTS));
+  localStorage.setItem('bos_queue',JSON.stringify(QUEUE));
+  localStorage.setItem('bos_barbers',JSON.stringify(BARBERS));
+  localStorage.setItem('bos_prods',JSON.stringify(PRODS));
+  localStorage.setItem('bos_stok_hist',JSON.stringify(STOK_HIST));
+  localStorage.setItem('bos_qctr',String(qCounter));
+}
+function loadLocal(){
+  var c=ls('bos_cfg');if(c)CFG=Object.assign({},CFG,JSON.parse(c));
+  var s=ls('bos_svcs');if(s)SVCS=JSON.parse(s);
+  var t=ls('bos_trans');if(t)TRANS=JSON.parse(t);
+  var cu=ls('bos_custs');if(cu)CUSTS=JSON.parse(cu);
+  var q=ls('bos_queue');if(q)QUEUE=JSON.parse(q);
+  var b=ls('bos_barbers');if(b)BARBERS=JSON.parse(b);
+  var p=ls('bos_prods');if(p)PRODS=JSON.parse(p);
+  var sh=ls('bos_stok_hist');if(sh)STOK_HIST=JSON.parse(sh);
+  var qc=ls('bos_qctr');if(qc)qCounter=parseInt(qc);
+}
+function ls(k){return localStorage.getItem(k);}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmtC(n){return 'Rp '+Math.round(n||0).toLocaleString('id-ID');}
+function fmtCS(n){if(n>=1000000)return 'Rp '+(n/1000000).toFixed(1)+'jt';if(n>=1000)return 'Rp '+(n/1000).toFixed(0)+'rb';return 'Rp '+(n||0);}
+function ds(d){return (d||new Date()).toISOString().slice(0,10);}
+function sumArr(arr,key){return arr.reduce(function(s,i){return s+(i[key]||0);},0);}
+function ge(id){return document.getElementById(id);}
+function gv(id){var el=ge(id);return el?el.value:'';}
+function sv(id,v){var el=ge(id);if(el)el.value=v;}
+function st(id,v){var el=ge(id);if(el)el.textContent=v;}
+function openModal(id){var el=ge(id);if(el)el.classList.add('open');}
+function closeModal(id){var el=ge(id);if(el)el.classList.remove('open');}
+function toast(msg,type){
+  var c=ge('toast-stack');if(!c)return;
+  var el=document.createElement('div');
+  el.className='toast '+(type||'ok');
+  el.innerHTML='<span style="font-size:14px">'+(type==='err'?'!':'v')+'</span>'+msg;
+  c.appendChild(el);
+  setTimeout(function(){el.classList.add('show');},30);
+  setTimeout(function(){el.classList.remove('show');setTimeout(function(){if(el.parentNode)el.remove();},350);},3500);
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+window.addEventListener('DOMContentLoaded',function(){
+  // Close modals on overlay click
+  document.querySelectorAll('.overlay').forEach(function(el){
+    el.addEventListener('click',function(e){if(e.target===el)el.classList.remove('open');});
+  });
+  // Load config
+  var saved=ls('bos_cfg');
+  if(saved){
+    try{
+      var cfg=JSON.parse(saved);
+      CFG=Object.assign({},CFG,cfg);
+      if(cfg.done){
+        // Already setup -> show login
+        ge('login-screen').style.display='flex';
+        return;
+      }
+    }catch(e){}
+  }
+  // First time -> show setup
+  ge('login-screen').style.display='none';
+  ge('setup-screen').classList.add('show');
+});
+
+</script>
+</body>
+</html>
